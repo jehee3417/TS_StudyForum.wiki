@@ -106,6 +106,4 @@ Statement coverage는 루프가 종료 조건에 도달했는지 여부를 루�
 
 그리고 do- while루프는 항상 최소 한 번만 실행되며 Statement coverage는 비 분기 문과 동일한 순위로 간주합니다.
 
-Statement coverage는 논리 연산자 ( ||및 &&) 에 영향을 받지 않습니다.
-
-Statement coverage는 연속적인 switch 레이블을 구별 할 수 없습니다.
+Statement coverage는 논리 연산자( || 및 &&) 에 영향을 받지 않으며, 연속적인 switch 레이블을 구별 할 수 없습니다.
