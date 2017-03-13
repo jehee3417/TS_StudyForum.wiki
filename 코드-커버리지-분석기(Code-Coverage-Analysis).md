@@ -8,7 +8,7 @@
 * [전제](https://github.com/jehee3417/TS_StudyForum/wiki/%EC%BD%94%EB%93%9C-%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-%EB%B6%84%EC%84%9D%EA%B8%B0(Code-Coverage-Analysis)#%EC%A0%84%EC%A0%9C)
 * [기본 측정 항목](https://github.com/jehee3417/TS_StudyForum/wiki/%EC%BD%94%EB%93%9C-%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-%EB%B6%84%EC%84%9D%EA%B8%B0(Code-Coverage-Analysis)#%EA%B8%B0%EB%B3%B8-%EC%B8%A1%EC%A0%95-%ED%95%AD%EB%AA%A9)
   * [Statement Coverage](https://github.com/jehee3417/TS_StudyForum/wiki/%EC%BD%94%EB%93%9C-%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-%EB%B6%84%EC%84%9D%EA%B8%B0(Code-Coverage-Analysis)#statement-coverage)
-  * Decision Coverage
+  * [Decision Coverage](https://github.com/jehee3417/TS_StudyForum/wiki/%EC%BD%94%EB%93%9C-%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-%EB%B6%84%EC%84%9D%EA%B8%B0(Code-Coverage-Analysis)#Decision -coverage)
   * Condition Coverage
   * Multiple Condition Coverage
   * Condition/Decision Coverage
@@ -89,7 +89,7 @@
 
 이 측정 항목은 각 실행 문이 실행했는지 여부를 보고합니다. 실행 코드를 생성하는 선언문은 실행 문으로 간주됩니다. 제어 흐름표는 _if_, _for_, _switch_의 흐름을 제어식이 포함된 문장뿐만 아니라, 모든 경우에 적용됩니다. 생략 된 것과 같은 내재적 명령문 _return_은 _Statement Coverage_의 대상이 아닙니다.
 
-Statement Coverage는 line coverage, segment coverage [ Ntafos1988 ], C1 [ Beizer1990 p.75] 또는 Basic block coverage라고도 합니다. Basic block coverage는 명령문 범위와 동일하지만 측정 된 코드 단위는 분기되지 않은 명령문의 각 시퀀스입니다.
+Statement Coverage에는 line coverage, segment coverage [ Ntafos1988 ], C1 [ Beizer1990 p.75] 및 Basic block coverage가 포함됩니다. Basic block coverage는 측정 된 코드 단위가 비 분기 구문의 각 시퀀스라는 점을 제외하면 "Statement Coverage"와 같습니다.
 
 이 측정 항목의 가장 큰 장점은 객체 코드에 직접 적용 할 수 있고 소스 코드를 처리 할 필요가 없다는 것입니다. 성능 프로파일러는 일반적으로 이 측정 항목을 구현합니다.
 
@@ -107,3 +107,17 @@ Statement coverage는 루프가 종료 조건에 도달했는지 여부를 루�
 그리고 do- while루프는 항상 최소 한 번만 실행되며 Statement coverage는 비 분기 문과 동일한 순위로 간주합니다.
 
 Statement coverage는 논리 연산자(  ||  및 &&) 에 영향을 받지 않으며, 연속적인 switch 레이블을 구별 할 수 없습니다.
+
+테스트 케이스는 일반적으로 decisions보다 statements와 관련이 있습니다. 당신은 아마도 10개의 비 분기문을 위해 10개의 개별 테스트 클래스를 만드는게 아니라 단 하나의 테스트 케이스만 만들 것 입니다. 예를 들어, then절에 하나의 명령문을 포함하고 else 절에 99 개의 명령문을 포함하는 if-else문을 생각해보십시오. 
+
+이런 if-else문을 실행 하게 되면, Statement coverage는 1 % 또는 99 %의 커버리지 수치를 보여줍니다. Basic block coverage는 문제를 해결합니다.
+
+다른 측정 항목보다 Statement coverage를 선호하는 이유는 버그가 코드를 통해 고르게 분산된다는 것 입니다. 그러므로 커버 된 실행 가능한 명령문의 백분율은 발견 된 결함의 백분율을 반영합니다. 그러나 우리의 기본적인 가정 중 하나는 오류가 계산이 아닌 제어 흐름과 관련되어 있다는 것입니다. 또한 우리는 프로그래머가 상대적으로 일정한 비율의 분기문에 대한 노력을 합리적으로 기대할 수 있습니다.
+
+요약하면,이 측정 항목은 decisions보다는 statements에 의해 더 많이 영향을 받습니다.
+
+
+
+### Decision Coverage
+
+
