@@ -100,4 +100,12 @@ Statement coverage의 주요 단점은 일부 제어 구조에 영향을 받지 
         p = &variable;
     *p = 123;
 
-조건의 false를 검증하는 테스트 케이스가 없다면, 해당 코드는 Statement coverage에서 완전히 검증됩니다. 만약 조건이 false가 된다면 이 코드는 실패합니다. 이것은 Statement coverage의 가장 심각한 결점입니다.  If-statements는 매우 일반적입니다.
+조건의 false를 검증하는 테스트 케이스가 없다면, 해당 코드는 Statement coverage에서 완전히 검증됩니다. 만약 조건이 false가 된다면 이 코드는 실패합니다. 이것은 Statement coverage의 가장 심각한 결점입니다. If문은 매우 일반적입니다.
+
+Statement coverage는 루프가 종료 조건에 도달했는지 여부를 루프 상태가 실행되었는지 여부만을 보고합니다. C, C ++ 및 Java에서 이 제한은 break문을 포함하는 루프에 영향을 미칩니다.
+
+그리고 do- while루프는 항상 최소 한 번만 실행되며 Statement coverage는 비 분기 문과 동일한 순위로 간주합니다.
+
+Statement coverage는 논리 연산자 ( ||및 &&) 에 영향을 받지 않습니다.
+
+Statement coverage는 연속적인 switch 레이블을 구별 할 수 없습니다.
