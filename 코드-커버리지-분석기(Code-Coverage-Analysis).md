@@ -8,7 +8,7 @@
 * [전제](https://github.com/jehee3417/TS_StudyForum/wiki/%EC%BD%94%EB%93%9C-%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-%EB%B6%84%EC%84%9D%EA%B8%B0(Code-Coverage-Analysis)#%EC%A0%84%EC%A0%9C)
 * [기본 측정 항목](https://github.com/jehee3417/TS_StudyForum/wiki/%EC%BD%94%EB%93%9C-%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-%EB%B6%84%EC%84%9D%EA%B8%B0(Code-Coverage-Analysis)#%EA%B8%B0%EB%B3%B8-%EC%B8%A1%EC%A0%95-%ED%95%AD%EB%AA%A9)
   * [Statement Coverage](https://github.com/jehee3417/TS_StudyForum/wiki/%EC%BD%94%EB%93%9C-%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-%EB%B6%84%EC%84%9D%EA%B8%B0(Code-Coverage-Analysis)#statement-coverage)
-  * [Decision Coverage](https://github.com/jehee3417/TS_StudyForum/wiki/%EC%BD%94%EB%93%9C-%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-%EB%B6%84%EC%84%9D%EA%B8%B0(Code-Coverage-Analysis)#Decision -coverage)
+  * [Decision Coverage]https://github.com/jehee3417/TS_StudyForum/wiki/%EC%BD%94%EB%93%9C-%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-%EB%B6%84%EC%84%9D%EA%B8%B0(Code-Coverage-Analysis)#decision-coverage
   * Condition Coverage
   * Multiple Condition Coverage
   * Condition/Decision Coverage
@@ -120,4 +120,5 @@ Statement coverage는 논리 연산자(  ||  및 &&) 에 영향을 받지 않으
 
 ### Decision Coverage
 
+이 측정 항목은 제어 구조에서 테스트 된 참/거짓 표현식 ( if-statement 및 while-statement 와 같은)이 true와 false로 평가되는지 여부를 보고합니다 . 전체 참/거짓 식은 논리 연산자(|| 및 &&)가 포함되어 있는지 여부에 관계없이 하나의 참 또는 거짓 조건으로 간주됩니다. 또한 이 측정 항목에는 switch구문의 사례, 예외 처리 및 모든 진입과 종료 지점이 포함됩니다. 흐름을 제어하는 ​​상수 표현식은 무시됩니다.
 
