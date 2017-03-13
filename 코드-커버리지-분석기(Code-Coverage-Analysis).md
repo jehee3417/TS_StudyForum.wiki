@@ -4,7 +4,7 @@
 
 ### 목차
 * [소개](https://github.com/jehee3417/TS_StudyForum/wiki/%EC%BD%94%EB%93%9C-%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-%EB%B6%84%EC%84%9D%EA%B8%B0(Code-Coverage-Analysis)#%EC%86%8C%EA%B0%9C)
-* 구조 테스트 및 기능 테스트
+* [구조 테스트 및 기능 테스트](https://github.com/jehee3417/TS_StudyForum/wiki/%EC%BD%94%EB%93%9C-%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-%EB%B6%84%EC%84%9D%EA%B8%B0(Code-Coverage-Analysis)#%EA%B5%AC%EC%A1%B0-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EB%B0%8F-%EA%B8%B0%EB%8A%A5-%ED%85%8C%EC%8A%A4%ED%8A%B8)
 * 전제
 * 기본 측정 항목
   * Statement Coverage
