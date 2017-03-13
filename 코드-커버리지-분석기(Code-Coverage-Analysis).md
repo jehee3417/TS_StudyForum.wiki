@@ -3,7 +3,7 @@
 이 페이지는 소프트웨어 테스팅 기술인 코드 커버리지 분석기 (테스트 커버리지 분석기)에 대한 완벽한 설명을 제공합니다.
 
 ### 목차
-* 소개
+* [소개](https://github.com/jehee3417/TS_StudyForum/wiki/%EC%BD%94%EB%93%9C-%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-%EB%B6%84%EC%84%9D%EA%B8%B0(Code-Coverage-Analysis)#%EC%86%8C%EA%B0%9C)
 * 구조 테스트 및 기능 테스트
 * 전제
 * 기본 측정 항목
