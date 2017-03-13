@@ -95,9 +95,9 @@ Statement Coverage는 line coverage, segment coverage [ Ntafos1988 ], C1 [ Beize
 
 Statement coverage의 주요 단점은 일부 제어 구조에 영향을 받지 않는다는 점 입니다. 예를 들어 다음 C / C ++ 코드를 생각해보십시오.
 
-`int* p = NULL; <br/>
- if (condition)
-    p = &variable;
- *p = 123;`
+    int* p = NULL;
+    if (condition)
+        p = &variable;
+    *p = 123;
 
 condition거짓, 문장 커버리지 비율을 평가하게 하는 테스트 케이스가 없으면 이 코드는 완전히 커버됩니다. 사실 conditionfalse를 평가 한 경우이 코드는 실패합니다. 이것은 성명서 범위의 가장 심각한 결점입니다. If 문은 매우 일반적입니다.
