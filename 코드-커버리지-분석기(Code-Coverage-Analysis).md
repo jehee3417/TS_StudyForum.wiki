@@ -89,7 +89,7 @@
 
 이 측정 항목은 각 실행 문이 실행했는지 여부를 보고합니다. 실행 코드를 생성하는 선언문은 실행 문으로 간주됩니다. 제어 흐름표는 _if_, _for_, _switch_의 흐름을 제어식이 포함된 문장뿐만 아니라, 모든 경우에 적용됩니다. 생략 된 것과 같은 내재적 명령문 _return_은 _Statement Coverage_의 대상이 아닙니다.
 
-Statement Coverage에는 line coverage, segment coverage [ Ntafos1988 ], C1 [ Beizer1990 p.75] 및 Basic block coverage가 포함됩니다. Basic block coverage는 측정 된 코드 단위가 비 분기 구문의 각 시퀀스라는 점을 제외하면 "Statement Coverage"와 같습니다.
+Statement Coverage는 line coverage, segment coverage [ Ntafos1988 ], C1 [ Beizer1990 p.75], Basic block coverage라고도 알려져있습니다. Basic block coverage는 측정 된 코드 단위가 비 분기 구문의 각 시퀀스라는 점을 제외하면 "Statement Coverage"와 같습니다.
 
 이 측정 항목의 가장 큰 장점은 객체 코드에 직접 적용 할 수 있고 소스 코드를 처리 할 필요가 없다는 것입니다. 성능 프로파일러는 일반적으로 이 측정 항목을 구현합니다.
 
@@ -120,5 +120,6 @@ Statement coverage는 논리 연산자(  ||  및 &&) 에 영향을 받지 않으
 
 ### Decision Coverage
 
-이 측정 항목은 제어 구조에서 테스트 된 참/거짓 표현식 ( if-statement 및 while-statement 와 같은)이 true와 false로 평가되는지 여부를 보고합니다 . 전체 참/거짓 식은 논리 연산자(|| 및 &&)가 포함되어 있는지 여부에 관계없이 하나의 참 또는 거짓 조건으로 간주됩니다. 또한 이 측정 항목에는 switch구문의 사례, 예외 처리 및 모든 진입과 종료 지점이 포함됩니다. 흐름을 제어하는 ​​상수 표현식은 무시됩니다.
+이 측정 항목은 제어 구조에서 테스트 된 참/거짓 표현식 ( if문 또는 while문)이 true와 false로 평가되는지 여부를 보고합니다 . 전체 참/거짓 식은 논리 연산자(|| 및 &&)가 포함되어 있는지 여부에 관계없이 하나의 참 또는 거짓 조건으로 간주됩니다. 또한 이 측정 항목에는 switch구문의 사례, 예외 처리 및 모든 진입과 종료 지점이 포함됩니다. 흐름을 제어하는 ​​상수 표현식은 무시됩니다.
 
+Decision Coverage는 branch coverage, all-edges coverage [Roper1994 p.58], C2 [Beizer1990 p.75], decision-decision-path testing [Roper1994 p.39]라고도 알려져있습니다.. C2는 C1이라는 용어와 혼동하기 때문에 사용하지 않는 것이 좋습니다.
