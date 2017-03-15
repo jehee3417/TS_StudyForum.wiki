@@ -122,4 +122,4 @@ Statement coverage는 논리 연산자(  ||  및 &&) 에 영향을 받지 않으
 
 이 측정 항목은 제어 구조에서 테스트 된 참/거짓 표현식 ( if문 또는 while문)이 true와 false로 평가되는지 여부를 보고합니다 . 전체 참/거짓 식은 논리 연산자(|| 및 &&)가 포함되어 있는지 여부에 관계없이 하나의 참 또는 거짓 조건으로 간주됩니다. 또한 이 측정 항목에는 switch구문의 사례, 예외 처리 및 모든 진입과 종료 지점이 포함됩니다. 흐름을 제어하는 ​​상수 표현식은 무시됩니다.
 
-Decision Coverage는 branch coverage, all-edges coverage [Roper1994 p.58], C2 [Beizer1990 p.75], decision-decision-path testing [Roper1994 p.39]라고도 알려져있습니다.. C2는 C1이라는 용어와 혼동하기 때문에 사용하지 않는 것이 좋습니다.
+Decision Coverage는 branch coverage, all-edges coverage [Roper1994 p.58], C2 [Beizer1990 p.75], decision-decision-path testing [Roper1994 p.39]라고도 알려져있습니다. C2는 C1이라는 용어와 혼동하기 때문에 사용하지 않는 것이 좋습니다.
