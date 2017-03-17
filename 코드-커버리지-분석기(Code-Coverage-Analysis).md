@@ -125,4 +125,25 @@ Statement coverage는 논리 연산자(  ||  및 &&) 에 영향을 받지 않으
 Decision Coverage는 branch coverage, all-edges coverage [Roper1994 p.58], C2 [Beizer1990 p.75], decision-decision-path testing [Roper1994 p.39]라고도 알려져있습니다. C2는 C1이라는 용어와 혼동하기 때문에 사용하지 않는 것이 좋습니다.
 
 
-FAA는 decision coverage와 branch coverage사이의 차이를 구별하기 위해 decision coverage와 branch coverage를 구분합니다 [SVTAS2007]. FAA 정의의 결정은 부분적으로 "조건과 하나이상의 Boolean 연산자로 구성된 Boolean 표현식"입니다. 따라서 FAA의 의사 결정 범위 정의에서는 제어 흐름에 영향을 미치지 않는 모든 Boolean 표현식을 true와 false로 평가해야합니다. "Boolean 표현"에 대한 정확한 정의는 없습니다. 일부 언어, 특히 C는 정수와 Boolean식을 혼합 할 수 있으며 Boolean 변수는 Boolean로 선언 할 필요가 없습니다. FAA는 표현식이 Boolean 연산자의 피연산자로 사용되는지 또는 흐름을 제어하기 위해 테스트되는지 여부를 포함하여 Boolean 표현식을 식별하기 위해 컨텍스트를 사용하는 것을 권장합니다. "Boolean 연산자"의 제안된 정의는 피연산자가 피연산자와 Boolean 형식의 피연산자가 포함된(사용자 정의되지 않음)연산자입니다.logical-not 는 단순함으로 인해 면제된다.
+FAA는 decision coverage와 branch coverage사이의 차이를 구별하기 위해 decision coverage와 branch coverage를 구분합니다 [SVTAS2007]. FAA 정의의 결정은 부분적으로 "조건과 하나이상의 Boolean 연산자로 구성된 Boolean 표현식"입니다. 따라서 FAA의 의사 결정 범위 정의에서는 제어 흐름에 영향을 미치지 않는 모든 Boolean 표현식을 true와 false로 평가해야합니다. "Boolean 표현"에 대한 정확한 정의는 없습니다. 일부 언어, 특히 C는 정수와 Boolean식을 혼합 할 수 있으며 Boolean 변수는 Boolean로 선언 할 필요가 없습니다. FAA는 표현식이 Boolean 연산자의 피연산자로 사용되는지 또는 흐름을 제어하기 위해 테스트되는지 여부를 포함하여 Boolean 표현식을 식별하기 위해 컨텍스트를 사용하는 것을 권장합니다. "Boolean 연산자"의 제안된 정의는 피연산자가 피연산자와 Boolean 형식의 피연산자가 포함된(사용자 정의되지 않음)연산자입니다. logical-not 연산자는 단순성으로 인해 면제됩니다. C조건 연산자(?:)는 세개의 연산 수가 모두 Boolean 논리 연산으로 간주되면 Boolean 연산자로 간주됩니다.
+
+이 측정 항목은 statement coverage의 문제가 없는 단순한 이점을 가지고 있습니다.
+
+단점은 이 측정 항목이 단락 연산자로 인해 발생하는 Boolean 표현식 내의 분기를 무시한다는 것입니다. 예를 들어 다음 C / C ++ / Java 코드를 생각해보십시오.
+
+    if (condition1 && (condition2 || function1()))
+        statement1;
+    else
+        statement2;
+
+이 측정 구조는 function1을 호출하지않고 제어구조를 완전히 수행할 수 있습니다. 이 테스트문은 condition1과 condition2가 true일 때, true이고 condition1이 false일때 false가 됩니다. 이 경우에, 단락 연산자는 function1에 대한 호출을 배제합니다.
+
+FAA는 결정 범위를 측정하는 목적으로, 단락 연산자(C조건 연산자 포함)의 피연산자가 결정으로 해석된다고 제안합니다 [SVTAS2007].
+
+
+
+## Condition Coverage
+
+Condition Coverage는 각 조건의 true와 false 결과를 보고합니다. 조건은 논리 연산자를 포함하지 않는 논리 연산자의 피연산자입니다. Condition coverage는 각 조건을 서로 독립적으로 측정합니다.
+
+이 측정 구조는 decision coverage와 유사하지만 제어 흐름에 더 민감합니다.
