@@ -147,3 +147,22 @@ FAA는 결정 범위를 측정하는 목적으로, 단락 연산자(C조건 연�
 Condition Coverage는 각 조건의 true와 false 결과를 보고합니다. 조건은 논리 연산자를 포함하지 않는 논리 연산자의 피연산자입니다. Condition coverage는 각 조건을 서로 독립적으로 측정합니다.
 
 이 측정 구조는 decision coverage와 유사하지만 제어 흐름에 더 민감합니다.
+
+그러나 완전한 Condition Coverage는 완전한 Decision Coverage를 보장하지는 않습니다. 예를 들어, 다음 C ++/Java 코드를 생각해보십시오.
+
+    bool f(bool e) { return false; }
+    bool a[2] = { false, false };
+    if (f(a && b)) ...
+    if (a[int(a && b)]) ...
+    if ((a && b) ? false : false) ...
+
+
+위의 세 if 문은 모두 a와 b의 값에 관계없이 false로 분기됩니다. 그러나 값의 모든 가능한 조합을 가진 a 와 b를 사용하여 이 코드를 실행하면 Condition Coverage가 완전한 Coverage를 보고합니다.
+
+
+
+
+### Multiple Condition Coverage
+
+Multiple Condition Coverage는 가능한 모든 조건 조합의 발생 여부를보고합니다. 결정의 완전한 Multiple Condition Coverage를 위해 필요한 테스트 케이스들은 logical operator truth table에 의해 제공됩니다.
+
