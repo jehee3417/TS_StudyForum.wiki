@@ -26,9 +26,9 @@
   *  [Weak Mutation Coverage](https://github.com/jehee3417/TS_StudyForum/wiki/%EC%BD%94%EB%93%9C-%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-%EB%B6%84%EC%84%9D%EA%B8%B0(Code-Coverage-Analysis)#weak-mutation-coverage)
   *  [Table Coverage](https://github.com/jehee3417/TS_StudyForum/wiki/%EC%BD%94%EB%93%9C-%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-%EB%B6%84%EC%84%9D%EA%B8%B0(Code-Coverage-Analysis)#table-coverage)
 * [측정 기준 비교](https://github.com/jehee3417/TS_StudyForum/wiki/%EC%BD%94%EB%93%9C-%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-%EB%B6%84%EC%84%9D%EA%B8%B0(Code-Coverage-Analysis)#%EC%B8%A1%EC%A0%95-%EA%B8%B0%EC%A4%80-%EB%B9%84%EA%B5%90)
-* 출시 목표 범위
-* 중급 보장 목표
-* 개요
+* [출시 목표 범위](https://github.com/jehee3417/TS_StudyForum/wiki/%EC%BD%94%EB%93%9C-%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-%EB%B6%84%EC%84%9D%EA%B8%B0(Code-Coverage-Analysis)#%EC%B6%9C%EC%8B%9C-%EB%AA%A9%ED%91%9C-%EB%B2%94%EC%9C%84)
+* [중급 보장 목표](https://github.com/jehee3417/TS_StudyForum/wiki/%EC%BD%94%EB%93%9C-%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-%EB%B6%84%EC%84%9D%EA%B8%B0(Code-Coverage-Analysis)#%EC%A4%91%EA%B8%89-%EB%B3%B4%EC%9E%A5-%EB%AA%A9%ED%91%9C)
+* 요약
 * 참고 문헌
 
 
@@ -412,3 +412,39 @@ Statement coverage, decision coverage또는 condition/decision coverage를 사�
 초기 목표에서 100%의 coverage가 필요하지 않다는 것을 명심하십시오. 이를 통해 가장 어려운 부분에 대한 테스트를 연기 할 수 있습니다. 이것은 높은 테스트 생산성을 유지하는 데 중요합니다. 최소한의 노력으로 최대한의 결과를 얻을 수 있습니다.
 
 중간 목표에는 약한 측정 기준을 사용하고 출시 목표에는 더 강력한 측정 기준을 사용하지 않습니다. 이를 통해 효과적으로 약한 측정 기준의 약점이 어떤 테스트 케이스를 연기할지 결정할 수 있습니다. 대신 모든 목표에 대해 더 강력한 측정 기준을 사용하고 개별 테스트 사례의 어려움이 지연 여부를 결정하는 데 도움이 되도록 허용하십시오.
+
+
+
+## 요약
+커버리지 분석은 테스트 스위트에서 갭을 제거하는 데 도움이 되는 구조 테스트 기술입니다. 최신의 요구 사항 사양이 없는 경우 대부분 도움이됩니다. condition/decision coverage는 C, C ++ 및 Java에 대한 최상의 범용 측정 기준입니다. 모든 유형의 100%의 coverage에 대한 중간 목표를 설정하면 테스트 생산성이 저하 될 수 있습니다. 릴리즈 전에 문장, 분기 또는 조건의 커버리지 수치를 80% - 90% 이상 적용하도록 노력하십시오.
+
+
+
+## 참고 문헌
+
+**Beizer1990** "Software Testing Techniques", 2nd edition, Boris Beizer, New York: Van Nostrand Reinhold, 1990
+
+**CAST-6** "Rationale for Accepting MC/DC in Certification Projects", Certification Authorities Software Team, August 2001
+
+**Chilenski1994** "Applicability of Modified Condition/Decision Coverage to Software Testing", John Joseph Chilenski and Steven P. Miller, Software Engineering Journal, September 1994, Vol. 9, No. 5, pp.193-200.
+
+**DO-178C**, "Software Considerations in Airborne Systems and Equipment Certification", RCTA, December 2011.
+
+**DO-278C**, "Supporting Information for DO-178C and DO-278A", RCTA, December 2011.
+
+**SVTAS2007** Software Verification Tools Assessment Study, FAA, June 2007
+
+**Howden1982** "Weak Mutation Testing and Completeness of Test Sets", IEEE Trans. Software Eng., Vol.SE-8, No.4, July 1982, pp.371-379.
+
+**McCabe1976** Tom McCabe, "A Software Complexity Measure", IEEE Trans. Software Eng., Vol.2, No.6, December 1976, pp.308-320.
+
+**Morell1990** "A Theory of Fault-Based Testing", Larry Morell, IEEE Trans. Software Eng., Vol.16, No.8, August 1990, pp.844-857.
+
+**Ntafos1988** "A Comparison of Some Structural Testing Strategies", Simeon Ntafos, IEEE Trans. Software Eng., Vol.14, No.6, June 1988, pp.868-874.
+
+**Roper1994** Marc Roper, "Software Testing", London, McGraw-Hill Book Company, 1994
+
+**Woodward1980** "Experience with Path Analysis and Testing of Programs", M.R Woodward, D. Hedley, and M.A. Hennell, IEEE Transactions on Software Engineering, Vol. SE-6, No. 3, pp. 278-286, May 1980.
+
+
+[출처 : http://bullseye.com/coverage.html#SVTAS2007](http://bullseye.com/coverage.html#SVTAS2007)
