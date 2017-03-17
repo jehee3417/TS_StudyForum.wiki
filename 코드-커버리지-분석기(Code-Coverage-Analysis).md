@@ -6,7 +6,7 @@
 * [소개](https://github.com/jehee3417/TS_StudyForum/wiki/%EC%BD%94%EB%93%9C-%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-%EB%B6%84%EC%84%9D%EA%B8%B0(Code-Coverage-Analysis)#%EC%86%8C%EA%B0%9C)
 * [구조 테스트 및 기능 테스트](https://github.com/jehee3417/TS_StudyForum/wiki/%EC%BD%94%EB%93%9C-%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-%EB%B6%84%EC%84%9D%EA%B8%B0(Code-Coverage-Analysis)#%EA%B5%AC%EC%A1%B0-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EB%B0%8F-%EA%B8%B0%EB%8A%A5-%ED%85%8C%EC%8A%A4%ED%8A%B8)
 * [전제](https://github.com/jehee3417/TS_StudyForum/wiki/%EC%BD%94%EB%93%9C-%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-%EB%B6%84%EC%84%9D%EA%B8%B0(Code-Coverage-Analysis)#%EC%A0%84%EC%A0%9C)
-* [기본 측정 항목](https://github.com/jehee3417/TS_StudyForum/wiki/%EC%BD%94%EB%93%9C-%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-%EB%B6%84%EC%84%9D%EA%B8%B0(Code-Coverage-Analysis)#%EA%B8%B0%EB%B3%B8-%EC%B8%A1%EC%A0%95-%ED%95%AD%EB%AA%A9)
+* [기본 측정 기준](https://github.com/jehee3417/TS_StudyForum/wiki/%EC%BD%94%EB%93%9C-%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-%EB%B6%84%EC%84%9D%EA%B8%B0(Code-Coverage-Analysis)#%EA%B8%B0%EB%B3%B8-%EC%B8%A1%EC%A0%95-%ED%95%AD%EB%AA%A9)
   * [Statement Coverage](https://github.com/jehee3417/TS_StudyForum/wiki/%EC%BD%94%EB%93%9C-%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-%EB%B6%84%EC%84%9D%EA%B8%B0(Code-Coverage-Analysis)#statement-coverage)
   * [Decision Coverage](https://github.com/jehee3417/TS_StudyForum/wiki/%EC%BD%94%EB%93%9C-%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-%EB%B6%84%EC%84%9D%EA%B8%B0(Code-Coverage-Analysis)#decision-coverage)
   * [Condition Coverage](https://github.com/jehee3417/TS_StudyForum/wiki/%EC%BD%94%EB%93%9C-%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-%EB%B6%84%EC%84%9D%EA%B8%B0(Code-Coverage-Analysis)#condition-coverage)
@@ -14,7 +14,7 @@
   * [Condition/Decision Coverage](https://github.com/jehee3417/TS_StudyForum/wiki/%EC%BD%94%EB%93%9C-%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-%EB%B6%84%EC%84%9D%EA%B8%B0(Code-Coverage-Analysis)#conditiondecision-coverage)
   * [Modified Condition/Decision Coverage](https://github.com/jehee3417/TS_StudyForum/wiki/%EC%BD%94%EB%93%9C-%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-%EB%B6%84%EC%84%9D%EA%B8%B0(Code-Coverage-Analysis)#modified-conditiondecision-coverage)
   * Path Coverage
-* 기타 측정 항목
+* 기타 측정 기준
   *  Function Coverage
   *  Call Coverage
   *  Linear Code Sequence and Jump (LCSAJ) Coverage
@@ -25,7 +25,7 @@
   *  Relational Operator Coverage
   *  Weak Mutation Coverage
   *  Table Coverage
-* 측정 항목 비교
+* 측정 기준 비교
 * 출시 목표 범위
 * 중급 보장 목표
 * 개요
@@ -77,21 +77,21 @@
 
 
 
-## 기본 측정 항목
+## 기본 측정 기준
 
-다양한 범위의 측정 항목이 존재합니다. 이 절에서는 몇 가지 기본 메트릭과 장점, 약점 및 문제점에 대한 요약을 제공합니다.
+다양한 범위의 측정 기준이 존재합니다. 이 절에서는 몇 가지 기본 측정 기준과 그에 따른 장점, 단점 및 문제점에 대한 요약을 제공합니다.
 
-미국 연방 항공국(Federal Aviation Administration)(FAA)은 안전에 중대한 항공기 시스템 인증에 대한 구조적 적용 범위에 대한 공식 요구 사항을 가지고 있습니다 [ DO-178C ]. 하지만 그러한 요구 사항을 가진 조직은 거의 없으므로 FAA는 이러한 메트릭스의 정의에 영향을 미칩니다.
+미국 연방 항공국(Federal Aviation Administration)(FAA)은 안전에 중대한 항공기 시스템 인증에 대한 구조적 적용 범위에 대한 공식 요구 사항을 가지고 있습니다 [ DO-178C ]. 하지만 이런 요구 사항을 가진 조직은 거의 없으므로 FAA는 이런 측정 기준의 정의에 영향을 미칩니다.
 
 
 
 ### Statement Coverage
 
-이 측정 항목은 각 실행 문이 실행했는지 여부를 보고합니다. 실행 코드를 생성하는 선언문은 실행 문으로 간주됩니다. 제어 흐름표는 _if_, _for_, _switch_의 흐름을 제어식이 포함된 문장뿐만 아니라, 모든 경우에 적용됩니다. 생략 된 것과 같은 내재적 명령문 _return_은 _Statement Coverage_의 대상이 아닙니다.
+이 측정 기준은 각 실행 문이 실행했는지 여부를 보고합니다. 실행 코드를 생성하는 선언문은 실행 문으로 간주됩니다. 제어 흐름표는 _if_, _for_, _switch_의 흐름을 제어식이 포함된 문장뿐만 아니라, 모든 경우에 적용됩니다. 생략 된 것과 같은 내재적 명령문 _return_은 _Statement Coverage_의 대상이 아닙니다.
 
 Statement Coverage는 line coverage, segment coverage [ Ntafos1988 ], C1 [ Beizer1990 p.75], Basic block coverage라고도 알려져있습니다. Basic block coverage는 측정 된 코드 단위가 비 분기 구문의 각 시퀀스라는 점을 제외하면 "Statement Coverage"와 같습니다.
 
-이 측정 항목의 가장 큰 장점은 객체 코드에 직접 적용 할 수 있고 소스 코드를 처리 할 필요가 없다는 것입니다. 성능 프로파일러는 일반적으로 이 측정 항목을 구현합니다.
+이 측정 기준의 가장 큰 장점은 객체 코드에 직접 적용 할 수 있고 소스 코드를 처리 할 필요가 없다는 것입니다. 성능 프로파일러는 일반적으로 이 측정 기준을 구현합니다.
 
 Statement coverage의 주요 단점은 일부 제어 구조에 영향을 받지 않는다는 점 입니다. 예를 들어 다음 C / C ++ 코드를 생각해보십시오.
 
@@ -112,33 +112,34 @@ Statement coverage는 논리 연산자(  ||  및 &&) 에 영향을 받지 않으
 
 이런 if-else문을 실행 하게 되면, Statement coverage는 1 % 또는 99 %의 커버리지 수치를 보여줍니다. Basic block coverage는 이러한 문제를 해결할 수 있습니다.
 
-다른 측정 항목에 비하여 Statement coverage가 가지는 이점은 버그가 코드를 통해 고르게 분산된다는 것 입니다. 그러므로 커버 된 실행 가능한 명령문의 백분율은 발견 된 결함의 백분율을 반영합니다. 그러나 우리의 기본적인 가정 중 하나는 오류가 계산이 아닌 제어 흐름과 관련되어 있다는 것입니다. 또한 우리는 프로그래머가 상대적으로 일정한 비율의 분기문에 대한 노력을 합리적으로 기대할 수 있습니다.
+다른 측정 기준에 비하여 Statement coverage가 가지는 이점은 버그가 코드를 통해 고르게 분산된다는 것 입니다. 그러므로 커버 된 실행 가능한 명령문의 백분율은 발견 된 결함의 백분율을 반영합니다. 그러나 우리의 기본적인 가정 중 하나는 오류가 계산이 아닌 제어 흐름과 관련되어 있다는 것입니다. 또한 우리는 프로그래머가 상대적으로 일정한 비율의 분기문에 대한 노력을 합리적으로 기대할 수 있습니다.
 
-요약하면,이 측정 항목은 decisions보다는 statements에 의해 더 많이 영향을 받습니다.
+요약하면,이 측정 기준은 decisions보다는 statements에 의해 더 많이 영향을 받습니다.
 
 
 
 ### Decision Coverage
 
-이 측정 항목은 제어 구조에서 테스트 된 참/거짓 표현식 ( if문 또는 while문)이 true와 false로 평가되는지 여부를 보고합니다 . 전체 참/거짓 식은 논리 연산자(|| 및 &&)가 포함되어 있는지 여부에 관계없이 하나의 참 또는 거짓 조건으로 간주됩니다. 또한 이 측정 항목에는 switch구문의 사례, 예외 처리 및 모든 진입과 종료 지점이 포함됩니다. 흐름을 제어하는 ​​상수 표현식은 무시됩니다.
+이 측정 기준은 제어 구조에서 테스트 된 참/거짓 표현식 ( if문 또는 while문)이 true와 false로 평가되는지 여부를 보고합니다 . 전체 참/거짓 식은 논리 연산자(|| 및 &&)가 포함되어 있는지 여부에 관계없이 하나의 참 또는 거짓 조건으로 간주됩니다. 또한 이 측정 기준에는 switch구문의 사례, 예외 처리 및 모든 진입과 종료 지점이 포함됩니다. 흐름을 제어하는 ​​상수 표현식은 무시됩니다.
 
 Decision Coverage는 branch coverage, all-edges coverage [Roper1994 p.58], C2 [Beizer1990 p.75], decision-decision-path testing [Roper1994 p.39]라고도 알려져있습니다. C2는 C1이라는 용어와 혼동하기 때문에 사용하지 않는 것이 좋습니다.
 
 
 FAA는 decision coverage와 branch coverage사이의 차이를 구별하기 위해 decision coverage와 branch coverage를 구분합니다 [SVTAS2007]. FAA 정의의 결정은 부분적으로 "조건과 하나이상의 Boolean 연산자로 구성된 Boolean 표현식"입니다. 따라서 FAA의 의사 결정 범위 정의에서는 제어 흐름에 영향을 미치지 않는 모든 Boolean 표현식을 true와 false로 평가해야합니다. "Boolean 표현"에 대한 정확한 정의는 없습니다. 일부 언어, 특히 C는 정수와 Boolean식을 혼합 할 수 있으며 Boolean 변수는 Boolean로 선언 할 필요가 없습니다. FAA는 표현식이 Boolean 연산자의 피연산자로 사용되는지 또는 흐름을 제어하기 위해 테스트되는지 여부를 포함하여 Boolean 표현식을 식별하기 위해 컨텍스트를 사용하는 것을 권장합니다. "Boolean 연산자"의 제안된 정의는 피연산자가 피연산자와 Boolean 형식의 피연산자가 포함된(사용자 정의되지 않음)연산자입니다. logical-not 연산자는 단순성으로 인해 면제됩니다. C조건 연산자(?:)는 세개의 연산 수가 모두 Boolean 논리 연산으로 간주되면 Boolean 연산자로 간주됩니다.
 
-이 측정 항목은 statement coverage의 문제가 없는 단순한 이점을 가지고 있습니다.
+이 측정 기준은 statement coverage의 문제가 없는 단순한 이점을 가지고 있습니다.
 
-단점은 이 측정 항목이 단락 연산자로 인해 발생하는 Boolean 표현식 내의 분기를 무시한다는 것입니다. 예를 들어 다음 C / C ++ / Java 코드를 생각해보십시오.
+단점은 이 측정 기준이 단락 연산자로 인해 발생하는 Boolean 표현식 내의 분기를 무시한다는 것입니다. 예를 들어 다음 C / C ++ / Java 코드를 생각해보십시오.
 
     if (condition1 && (condition2 || function1()))
         statement1;
     else
         statement2;
 
-이 측정 구조는 function1을 호출하지않고 제어구조를 완전히 수행할 수 있습니다. 이 테스트문은 condition1과 condition2가 true일 때, true이고 condition1이 false일때 false가 됩니다. 이 경우에, 단락 연산자는 function1에 대한 호출을 배제합니다.
+이 측정 기준은 function1을 호출하지않고 제어구조를 완전히 수행할 수 있습니다. 이 테스트문은 condition1과 condition2가 true일 때, true이고 condition1이 false일때 false가 됩니다. 이 경우에, 단락 연산자는 function1에 대한 호출을 배제합니다.
 
-FAA는 결정 범위를 측정하는 목적으로, 단락 연산자(C조건 연산자 포함)의 피연산자가 결정으로 해석된다고 제안합니다 [SVTAS2007].
+FAA는 decision coverage를 측정하는 목적으로, 단락 연산자(C조건 연산자 포함)의 피연산자가 결정으로 해석된다고 제안합니다
+[SVTAS2007].
 
 
 
@@ -146,7 +147,7 @@ FAA는 결정 범위를 측정하는 목적으로, 단락 연산자(C조건 연�
 
 Condition Coverage는 각 조건의 true와 false 결과를 보고합니다. 조건은 논리 연산자를 포함하지 않는 논리 연산자의 피연산자입니다. Condition coverage는 각 조건을 서로 독립적으로 측정합니다.
 
-이 측정 구조는 decision coverage와 유사하지만 제어 흐름에 더 민감합니다.
+이 측정 기준은 decision coverage와 유사하지만 제어 흐름에 더 민감합니다.
 
 그러나 완전한 Condition Coverage는 완전한 Decision Coverage를 보장하지는 않습니다. 예를 들어, 다음 C ++/Java 코드를 생각해보십시오.
 
@@ -169,7 +170,7 @@ Multiple Condition Coverage는 가능한 모든 조건 조합의 발생 여부�
 
 C, C ++ 및 Java와 같은 단락 회로 연산자가있는 언어의 경우 multiple condition coverage의 장점은 매우 철저한 테스트가 필요하다는 것입니다. 이러한 언어의 경우 multiple condition coverage가 condition coverage와 매우 유사합니다.
 
-이 측정 항목의 단점은 필요한 테스트 케이스의 최소 설정을 하는 것이 지루할 수 있다는 것 입니다. 특히 매우 복잡한 Boolean 표현식의 경우가 그렇습니다. 이 측정 항목의 또 다른 단점은 요구되는 테스트 사례의 수가 비슷한 복잡성을 가진 상황에서 크게 다를 수 있다는 것입니다. 예를 들어, 다음 두 가지 C / C ++ / Java 코드를 생각해보십시오.
+이 측정 기준의 단점은 필요한 테스트 케이스의 최소 설정을 하는 것이 지루할 수 있다는 것 입니다. 특히 매우 복잡한 Boolean 표현식의 경우가 그렇습니다. 이 측정 기준의 또 다른 단점은 요구되는 테스트 사례의 수가 비슷한 복잡성을 가진 상황에서 크게 다를 수 있다는 것입니다. 예를 들어, 다음 두 가지 C / C ++ / Java 코드를 생각해보십시오.
 
     a && b && (c || (d && e))
     ((a || b) && (c || d)) && e
@@ -214,7 +215,7 @@ multiple condition coverage는 a와 b의 각각의 조합에 대해 4 개의 테
 
 Condition/Decision Coverage는 condition coverage와 decision coverage의 조합으로 구성된 혼합 측정 항목입니다.
 
-단순함의 장점을 가지고 있지만 component 측정 항목의 단점은 없습니다.
+단순함의 장점을 가지고 있지만 component 측정 기준의 단점은 없습니다.
 
 BullseyeCoverage는 Condition/Decision Coverage를 측정합니다.
 
@@ -229,3 +230,24 @@ Modified Condition/Decision Coverage의 공식 정의는 다음과 같습니다.
    는 것을 볼 수 있습니다. 조건은 (1)가능한 모든 다른 조건을 고정하고 그 조건을 변경하거나 (2)결과에 영향을 줄 수있는 다른 모든 조
    건을 고정한 채로 해당 조건 만 변경함으로써 의사 결정 결과에 독립적으로 영향을 주는 조건이 표시됩니다.
 
+Modified Condition/Decision Coverage는 MC / DC 또는 MCDC라고도합니다. 이 측정 기준은 Condition/Decision Coverage보다 강하므로 완전한 Coverage에 대해 더 많은 테스트 사례가 필요합니다.
+
+이 측정 기준은 RCTA / DO-178C에 의한 안전에 중대한 항공 소프트웨어 용으로 지정되었으며 수년 동안 많은 연구, 토론 및 설명의 대상이되어 왔습니다. MCDC의 두 가지 어려운 문제는 다음과 같습니다.
+
+  *  단락 연산자
+  *  조건의 다중 발생
+
+단락 연산자를 다루는 방법에는 두 가지 경쟁 아이디어가 있습니다. 한 가지 아이디어는 단락 연산자로 인해 조건이 평가되지 않으면 조건을 일정하게 유지해야한다는 요구 사항을 완화하는 것 입니다. 다른 하나는 단락 연산자의 조건 피연산자를 별도의 결정 [ DO-248C ] 으로 간주하는 것 입니다.
+
+조건은 결정에서 두 번 이상 발생할 수 있습니다. "A or (not A and B)"에서 조건 "A" 와 "not A"가 결합됩니다. 이 조건은 MCDC의 정의 (1)절에 따라 독립적으로 변경할 수 없습니다. 조항(1)은 unique-cause MC/DC로 알려져 있습니다. 조항(2)는 독립 요구 사항을 완화합니다. 그리고 마스킹 트랩으로 알려져 있습니다. 이 두가지 버전의 다른 버전은 아래에 자세히 설명되어 있습니다.
+
+  *  unique-cause MC/DC의 경우, 다른 모든 조건을 고정한 채로 상태를 변경하여 결정 결과에 독립적으로 영향을 주는 조건이 표시됩니다.
+
+  *  masking MC/DC의 경우, 조건은 Boolean 논리 연산의 원칙에 따라 결정 결과에 영향을 주지 않고 다른 조건이 결과에 영향을 미치지 않도록 함으로써(비록 그 결정의 하나 이상의 조건이 값을 바꿀 수 있을지라도) 결정적으로 영향을 미치게 합니다.
+
+
+
+### Path Coverage
+
+이 측청 기준은 각 함수의 가능한 각 경로가 추적되었는지 여부를 보고합니다. 경로는 함수 항목에서 종료까지 고유한 분기 순서입니다.
+ 
