@@ -10,7 +10,7 @@
   * [Statement Coverage](https://github.com/jehee3417/TS_StudyForum/wiki/%EC%BD%94%EB%93%9C-%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-%EB%B6%84%EC%84%9D%EA%B8%B0(Code-Coverage-Analysis)#statement-coverage)
   * [Decision Coverage](https://github.com/jehee3417/TS_StudyForum/wiki/%EC%BD%94%EB%93%9C-%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-%EB%B6%84%EC%84%9D%EA%B8%B0(Code-Coverage-Analysis)#decision-coverage)
   * [Condition Coverage](https://github.com/jehee3417/TS_StudyForum/wiki/%EC%BD%94%EB%93%9C-%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-%EB%B6%84%EC%84%9D%EA%B8%B0(Code-Coverage-Analysis)#condition-coverage)
-  * Multiple Condition Coverage
+  * [Multiple Condition Coverage](https://github.com/jehee3417/TS_StudyForum/wiki/%EC%BD%94%EB%93%9C-%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-%EB%B6%84%EC%84%9D%EA%B8%B0(Code-Coverage-Analysis)#multiple-condition-coverage)
   * Condition/Decision Coverage
   * Modified Condition/Decision Coverage
   * Path Coverage
@@ -166,3 +166,36 @@ Condition Coverage는 각 조건의 true와 false 결과를 보고합니다. 조
 
 Multiple Condition Coverage는 가능한 모든 조건 조합의 발생 여부를보고합니다. 결정의 완전한 Multiple Condition Coverage를 위해 필요한 테스트 케이스들은 logical operator truth table에 의해 제공됩니다.
 
+
+C, C ++ 및 Java와 같은 단락 회로 연산자가있는 언어의 경우 multiple condition coverage의 장점은 매우 철저한 테스트가 필요하다는 것입니다. 이러한 언어의 경우 multiple condition coverage가 condition coverage와 매우 유사합니다.
+
+이 측정 항목의 단점은 필요한 테스트 케이스의 최소 설정을 하는 것이 지루할 수 있다는 것 입니다. 특히 매우 복잡한 Boolean 표현식의 경우가 그렇습니다. 이 측정 항목의 또 다른 단점은 요구되는 테스트 사례의 수가 비슷한 복잡성을 가진 상황에서 크게 다를 수 있다는 것입니다. 예를 들어, 다음 두 가지 C / C ++ / Java 코드를 생각해보십시오.
+
+    a && b && (c || (d && e))
+    ((a || b) && (c || d)) && e
+
+완전한 multiple condition coverage를 달성하기 위해 첫 번째 조건에는 6개의 테스트 사례가 필요하고 두 번째 조건에는 11개가 필요합니다. 두 조건 모두 피연산자와 연산자의 개수가 같습니다. 테스트 케이스는 아래에 나열되어 있습니다.
+
+       a && b && (c || (d && e))
+    1. F    -     -     -    -
+    2. T    F     -     -    -
+    3. T    T     F     F    -
+    4. T    T     F     T    F
+    5. T    T     F     T    T
+    6. T    T     T     -    -
+
+        ((a || b) && (c || d)) && e
+     1.   F    F      -    -      -
+     2.   F    T      F    F      -
+     3.   F    T      F    T      F
+     4.   F    T      F    T      T
+     5.   F    T      T    -      F
+     6.   F    T      T    -      T
+     7.   T    -      F    F      -
+     8.   T    -      F    T      F
+     9.   T    -      F    T      T
+    10.   T    -      T    -      F
+    11.   T    -      T    -      T
+
+
+condition coverage와 마찬가지로 여러 multiple condition coverage에는 decision coverage가 포함되지 않습니다.
