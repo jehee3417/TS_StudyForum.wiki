@@ -199,3 +199,27 @@ C, C ++ 및 Java와 같은 단락 회로 연산자가있는 언어의 경우 mul
 
 
 condition coverage와 마찬가지로 여러 multiple condition coverage에는 decision coverage가 포함되지 않습니다.
+
+
+Visual Basic 및 Pascal과 같은 단락 회로 연산자가없는 언어의 경우 multiple condition coverage는 논리적 표현에 대한 Path Coverage(아래에서 설명 함)와 동일한 장점과 단점을 가지고 있습니다. 다음 Visual Basic 코드를 생각해보십시오.
+
+    If a And b Then
+    ...
+
+multiple condition coverage는 a와 b의 각각의 조합에 대해 4 개의 테스트 케이스를 요구합니다. Path Coverage와 마찬가지로 추가 논리 연산자는 필요한 테스트 케이스의 수를 두 배로 늘립니다.
+
+
+
+### Condition/Decision Coverage
+
+Condition/Decision Coverage는 condition coverage와 decision coverage의 조합으로 구성된 혼합 측정 항목입니다.
+
+단순함의 장점을 가지고 있지만 component 측정 항목의 단점은 없습니다.
+
+BullseyeCoverage는 Condition/Decision Coverage를 측정합니다.
+
+
+
+### Modified Condition/Decision Coverage
+
+Modified Condition/Decision Coverage의 공식 정의는 다음과 같습니다.
