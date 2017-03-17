@@ -28,8 +28,8 @@
 * [측정 기준 비교](https://github.com/jehee3417/TS_StudyForum/wiki/%EC%BD%94%EB%93%9C-%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-%EB%B6%84%EC%84%9D%EA%B8%B0(Code-Coverage-Analysis)#%EC%B8%A1%EC%A0%95-%EA%B8%B0%EC%A4%80-%EB%B9%84%EA%B5%90)
 * [출시 목표 범위](https://github.com/jehee3417/TS_StudyForum/wiki/%EC%BD%94%EB%93%9C-%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-%EB%B6%84%EC%84%9D%EA%B8%B0(Code-Coverage-Analysis)#%EC%B6%9C%EC%8B%9C-%EB%AA%A9%ED%91%9C-%EB%B2%94%EC%9C%84)
 * [중급 보장 목표](https://github.com/jehee3417/TS_StudyForum/wiki/%EC%BD%94%EB%93%9C-%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-%EB%B6%84%EC%84%9D%EA%B8%B0(Code-Coverage-Analysis)#%EC%A4%91%EA%B8%89-%EB%B3%B4%EC%9E%A5-%EB%AA%A9%ED%91%9C)
-* 요약
-* 참고 문헌
+* [요약](https://github.com/jehee3417/TS_StudyForum/wiki/%EC%BD%94%EB%93%9C-%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-%EB%B6%84%EC%84%9D%EA%B8%B0(Code-Coverage-Analysis)#%EC%9A%94%EC%95%BD)
+* [참고 문헌](https://github.com/jehee3417/TS_StudyForum/wiki/%EC%BD%94%EB%93%9C-%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-%EB%B6%84%EC%84%9D%EA%B8%B0(Code-Coverage-Analysis)#%EC%B0%B8%EA%B3%A0-%EB%AC%B8%ED%97%8C)
 
 
 
@@ -447,4 +447,4 @@ Statement coverage, decision coverage또는 condition/decision coverage를 사�
 **Woodward1980** "Experience with Path Analysis and Testing of Programs", M.R Woodward, D. Hedley, and M.A. Hennell, IEEE Transactions on Software Engineering, Vol. SE-6, No. 3, pp. 278-286, May 1980.
 
 
-[출처 : http://bullseye.com/coverage.html#SVTAS2007](http://bullseye.com/coverage.html#SVTAS2007)
+[출처 : http://bullseye.com/coverage.html](http://bullseye.com/coverage.html)
