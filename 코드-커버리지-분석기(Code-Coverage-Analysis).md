@@ -11,8 +11,8 @@
   * [Decision Coverage](https://github.com/jehee3417/TS_StudyForum/wiki/%EC%BD%94%EB%93%9C-%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-%EB%B6%84%EC%84%9D%EA%B8%B0(Code-Coverage-Analysis)#decision-coverage)
   * [Condition Coverage](https://github.com/jehee3417/TS_StudyForum/wiki/%EC%BD%94%EB%93%9C-%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-%EB%B6%84%EC%84%9D%EA%B8%B0(Code-Coverage-Analysis)#condition-coverage)
   * [Multiple Condition Coverage](https://github.com/jehee3417/TS_StudyForum/wiki/%EC%BD%94%EB%93%9C-%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-%EB%B6%84%EC%84%9D%EA%B8%B0(Code-Coverage-Analysis)#multiple-condition-coverage)
-  * Condition/Decision Coverage
-  * Modified Condition/Decision Coverage
+  * [Condition/Decision Coverage](https://github.com/jehee3417/TS_StudyForum/wiki/%EC%BD%94%EB%93%9C-%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-%EB%B6%84%EC%84%9D%EA%B8%B0(Code-Coverage-Analysis)#conditiondecision-coverage)
+  * [Modified Condition/Decision Coverage](https://github.com/jehee3417/TS_StudyForum/wiki/%EC%BD%94%EB%93%9C-%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-%EB%B6%84%EC%84%9D%EA%B8%B0(Code-Coverage-Analysis)#modified-conditiondecision-coverage)
   * Path Coverage
 * 기타 측정 항목
   *  Function Coverage
