@@ -9,7 +9,7 @@
 * [기본 측정 항목](https://github.com/jehee3417/TS_StudyForum/wiki/%EC%BD%94%EB%93%9C-%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-%EB%B6%84%EC%84%9D%EA%B8%B0(Code-Coverage-Analysis)#%EA%B8%B0%EB%B3%B8-%EC%B8%A1%EC%A0%95-%ED%95%AD%EB%AA%A9)
   * [Statement Coverage](https://github.com/jehee3417/TS_StudyForum/wiki/%EC%BD%94%EB%93%9C-%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-%EB%B6%84%EC%84%9D%EA%B8%B0(Code-Coverage-Analysis)#statement-coverage)
   * [Decision Coverage](https://github.com/jehee3417/TS_StudyForum/wiki/%EC%BD%94%EB%93%9C-%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-%EB%B6%84%EC%84%9D%EA%B8%B0(Code-Coverage-Analysis)#decision-coverage)
-  * Condition Coverage
+  * [Condition Coverage](https://github.com/jehee3417/TS_StudyForum/wiki/%EC%BD%94%EB%93%9C-%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-%EB%B6%84%EC%84%9D%EA%B8%B0(Code-Coverage-Analysis)#condition-coverage)
   * Multiple Condition Coverage
   * Condition/Decision Coverage
   * Modified Condition/Decision Coverage
@@ -142,7 +142,7 @@ FAA는 결정 범위를 측정하는 목적으로, 단락 연산자(C조건 연�
 
 
 
-## Condition Coverage
+### Condition Coverage
 
 Condition Coverage는 각 조건의 true와 false 결과를 보고합니다. 조건은 논리 연산자를 포함하지 않는 논리 연산자의 피연산자입니다. Condition coverage는 각 조건을 서로 독립적으로 측정합니다.
 
