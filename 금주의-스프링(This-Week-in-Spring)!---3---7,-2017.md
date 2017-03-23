@@ -1,4 +1,4 @@
-새로운 This Week in Spring에 오신 것을 환영합니다! 언제나 그렇듯, 우리가 다뤄볼 많은 항목들이 있습니다. 어서 갑시다!
+새로운 This Week in Spring에 오신 것을 환영합니다! 언제나 그렇듯, 우리가 다뤄 볼 많은 항목들이 있습니다. 어서 갑시다!
 
   *  Spring ninja Stéphane Nicoll은 [Spring Boot 1.4.5와 1.5.2](https://spring.io/blog/2017/03/03/spring-boot-1-4-5-and-1-5-2-available-now)를 발표했습니다. 둘다 작은 개선사항과 버그픽스가 적용되었고 합니다!
 
@@ -28,5 +28,6 @@ Spring Boot, Zuul 그리고 Stormpath의 보안전망과 가능성에 대해 말
   *  스프링 팀(Spring team’s)의 Rob Winch가 [통합 테스트를 위한 좋은 옵션](https://twitter.com/rob_winch/status/837741123552571392)을 찾기 시작하면서 하게 된 트위터 토론은 매우 흥미로웠습니다!
 
 
+---
 
 [출처 : https://spring.io/blog/2017/03/07/this-week-in-spring-march-7th-2017](https://spring.io/blog/2017/03/07/this-week-in-spring-march-7th-2017)
