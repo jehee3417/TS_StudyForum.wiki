@@ -1,6 +1,6 @@
 새로운 This Week in Spring에 오신 것을 환영합니다! 언제나 그렇듯, 우리가 다뤄 볼 많은 항목들이 있습니다. 어서 갑시다!
 
-  *  Spring ninja Stéphane Nicoll은 [#5fa134 Spring Boot 1.4.5와 1.5.2](https://spring.io/blog/2017/03/03/spring-boot-1-4-5-and-1-5-2-available-now)를 발표했습니다. 둘다 작은 개선사항과 버그픽스가 적용되었다고 합니다!
+  *  Spring ninja Stéphane Nicoll은 [#5fa134 Spring Boot 1.4.5와 1.5.2](https://spring.io/blog/2017/03/03/spring-boot-1-4-5-and-1-5-2-available-now)'#5fa134'를 발표했습니다. 둘다 작은 개선사항과 버그픽스가 적용되었다고 합니다!
 
   *  Spring Security ninja Joe Grandjas는 [Spring Security OAuth 2.1.0과 2.0.13](https://spring.io/blog/2017/03/03/spring-security-oauth-2-1-0-and-2-0-13-released)을 발표했습니다. 이 릴리스는 JWK(JSON WEB KEY)를 사용하여 JWS(JSON Web Signature)검증을 지원하는 새로운 기능을 포함합니다. 이 기능은 인증 서버에 대한 지원과 key rollover/rotation의 구현을 제공합니다! 
 
