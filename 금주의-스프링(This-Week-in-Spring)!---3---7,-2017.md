@@ -20,7 +20,7 @@
 
   *  관계없는 내용이지만, 과거 Rent the Runway의 CTO인 Camille Fournier가 [강력한 개발 팀의 동기부여](https://www.youtube.com/watch?v=7R-Y2DwWOr0)에 대해 말했습니다. 시간을 낼 만한 가치가 있습니다!
 
-  *  또 다른 멋진 이야기로 [캔자스 시 스프링 사용자 모임(Kansas City Spring User Group)](https://www.youtube.com/watch?v=acnbD_zf7fo)에서 Matt Raible과 Micah Silverman이 
+  *  또 다른 흥미로운 이야기로 [캔자스 시 스프링 사용자 모임(Kansas City Spring User Group)](https://www.youtube.com/watch?v=acnbD_zf7fo)에서 Matt Raible과 Micah Silverman이 
 Spring Boot, Zuul 그리고 Stormpath의 보안전망과 가능성에 대해 말했습니다!
 
   *  스프링 데이터(Spring Data)의 리더 Oliver Gierke가 [Ingalls SR1와 Hopper SR8의 릴리즈](https://spring.io/blog/2017/03/02/spring-data-ingalls-sr1-and-hopper-sr8-released)를 발표했습니다!
