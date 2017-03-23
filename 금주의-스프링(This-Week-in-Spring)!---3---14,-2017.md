@@ -1,4 +1,4 @@
-새로운 This Week in Spring에 오신 것을 환영합니다! 이번 주에 저는 시카고에서 사업을 하고 다음 주에 대비하면서, [Devoxx의 첫 미국 행사](http://devoxx.us/)에 참석할 것입니다! 거기서 만나길 바랍니다!
+새로운 This Week in Spring에 오신 것을 환영합니다! 이번 주에 저는 시카고에서 사업을 하고 다음 주에 대비하면서, [Devoxx의 첫 미국 행사](http://devoxx.us/)에 참석할 것입니다! 그곳에서 만나길 바랍니다!
 
   *  지난 주에는 Spring Tips 시리즈를 계속 이어가며 [Spring Framework 5에서 기본적인 Spring MVC와 Spring WebFlux를 사용하여 서버 전송 이벤트를 구현하는 방법](http://www.infoworld.com/article/3179753/cloud-computing/pivotal-google-team-up-for-kubernetes-cloud-management.html)을 살펴보았습니다!
 
