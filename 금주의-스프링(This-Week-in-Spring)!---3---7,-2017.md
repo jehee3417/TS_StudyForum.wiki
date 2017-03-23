@@ -16,7 +16,7 @@
 
   *  메시지 브로커(message broker)를 만든 The folks at Solace은 [Solace Spring Boot 입문자들을 위한 멋진 게시글](https://solace.com/blog/devops/solace-java-meet-spring-boot-starters)을 작성했습니다!
 
-  *  뉴스택(The NewStack)은 Apache Geode를 멋지게 보았습니다!
+  *  뉴스택(The NewStack)은 [Apache Geode](https://thenewstack.io/apache-geode-spawns-sorts-memory-things/)를 멋지게 보았습니다!
 
   *  관계없는 내용이지만, 과거 Rent the Runway의 CTO인 Camille Fournier가 [강력한 개발 팀의 동기부여](https://www.youtube.com/watch?v=7R-Y2DwWOr0)에 대해 말했습니다. 시간을 낼 만한 가치가 있습니다!
 
