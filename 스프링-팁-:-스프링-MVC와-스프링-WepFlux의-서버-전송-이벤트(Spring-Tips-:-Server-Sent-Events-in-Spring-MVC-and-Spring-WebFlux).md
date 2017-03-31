@@ -1,7 +1,7 @@
 안녕하세요 스프링 팬 여러분! 이번 글에서는 다가오는 스프링 프레임워크5에 포함된 Spring MVC와 Spring WepFlux로 구현된 SSE(Server Sent Event)를 살펴보겠습니다.
 
 
-    ### Sever Sent Event란?
+    Sever Sent Event란?
     HTML5가 등장하기 전까지는 HTML에 서버 푸시를 위한 표준화된 기술이 없었기 때문에 웹에서 실시간 정보를 받아와야 할 때 외부 플러그인
     을 이용하거나 서버 푸시를 흉내 낸 Ajax 폴링(polling) 기법 등을 사용했습니다. 
 
