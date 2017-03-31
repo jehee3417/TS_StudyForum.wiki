@@ -1,8 +1,8 @@
 새로운 This Week in Spring에 오신 것을 환영합니다! 이번 주에 저는 시카고에서 사업을 하고 다음 주에 대비하면서, [Devoxx의 첫 미국 행사](http://devoxx.us/)에 참석할 것입니다! 그곳에서 만나길 바랍니다!
 
-  *  지난 주에는 Spring Tips 시리즈를 계속 이어가며 [Spring Framework 5에서 기본적인 Spring MVC와 Spring WebFlux를 사용하여 서버 전송 이벤트를 구현하는 방법](http://www.infoworld.com/article/3179753/cloud-computing/pivotal-google-team-up-for-kubernetes-cloud-management.html)을 살펴보았습니다!
+  *  지난 주에는 Spring Tips 시리즈를 계속 이어가며 [Spring Framework 5에서 기본적인 Spring MVC와 Spring WebFlux를 사용하여 서버 전송 이벤트를 구현하는 방법](https://spring.io/blog/2017/03/08/spring-tips-server-sent-events-sse)을 살펴보았습니다!
 
-  *  지난 주 Pivotal과 Google은 BOSH와 함께 Cloud Foundry와 함께 Kubernetes를 실행하고 관리 할 수있는 Kubo를 발표했습니다. 즉, Pivotal Cloud Foundry와 Kubernetes배포를 모두 지원하고 클라우드 기본 응용 프로그램 및 저급 컨테이너 조정을 동등하게 지원 할 수 있습니다!
+  *  지난 주 [Pivotal과 Google은 BOSH와 함께 Cloud Foundry와 함께 Kubernetes를 실행하고 관리 할 수있는](http://www.infoworld.com/article/3179753/cloud-computing/pivotal-google-team-up-for-kubernetes-cloud-management.html) [Kubo](https://content.pivotal.io/announcements/meet-kubo-bosh-powered-web-scale-release-engineering-for-kubernetes)를 발표했습니다. 즉, Pivotal Cloud Foundry와 Kubernetes배포를 모두 지원하고 클라우드 기본 응용 프로그램 및 저급 컨테이너 조정을 동등하게 지원 할 수 있습니다!
 
   *  스프링 IO 플랫폼(Spring I/O Platform)의 리더인 Andy Wilkinson는 [Spring I/O Platform Brussels SR1](https://spring.io/blog/2017/03/07/spring-io-platform-brussels-sr1)과 [Spring I/O Platform Athens sr4](https://spring.io/blog/2017/03/07/spring-io-platform-athens-sr4)를 발표했습니다!
 
