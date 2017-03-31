@@ -31,8 +31,9 @@ Spring Integration은 스프링 프레임워크의 기능에 Enterprise Integrat
 압축파일을 푼 후, pom.xml파일을 IntelliJ로 실행하면 개발 환경이 갖춰집니다.
 
 ![](https://github.com/jehee3417/TS_StudyForum/blob/master/img/sse/sse4.PNG)
-InteliJ에서 src/main/java/com.example/ 경로 밑에 있는 클래스 파일에서 코딩을 시작합니다.
+InteliJ에서 src/main/java/com.example/ 경로 밑에 있는 클래스 파일에서 코딩을 시작하겠습니다.
 
+먼저 
 
 
 
