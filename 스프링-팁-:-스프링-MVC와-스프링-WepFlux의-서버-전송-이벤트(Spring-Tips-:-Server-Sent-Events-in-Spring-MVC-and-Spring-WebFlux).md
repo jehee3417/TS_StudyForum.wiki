@@ -12,13 +12,13 @@
 
 SSE는 단방향 통신으로 별도의 프로토콜 없이 HTTP를 통해 통신합니다. 표준 기술답게 대부분의 브라우저가 지원하며, 구현이 간편하다고 할수있습니다.
 
-WebSocket과 비슷한 면이 있지만, 서로 장단점이 있음으로 어느 쪽이 더 좋다 라고는 말할 수 없습니다.
+WebSocket과 비슷하지만, 서로 장단점이 있음으로 어느 쪽이 더 좋다 라고는 말할 수 없습니다.
 
 [https://start.spring.io/](https://start.spring.io/)에서 기본적인 틀을 만들어 가도록 하겠습니다. 
 이번 글에서는 [IntelliJ IDEA](https://www.jetbrains.com/idea/)(30일 무료버전)와 [JDK 1.8버전](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)을 사용합니다.
 
 
-![](https://github.com/jehee3417/TS_StudyForum/blob/master/img/sse/sse1.PNG)
+![그림1](https://github.com/jehee3417/TS_StudyForum/blob/master/img/sse/sse1.PNG)
 
 먼저 일반적인 방식으로 SSE를 작성해보겠습니다. Artifact는 네이밍이므로 원하는 이름을 넣어주시면 됩니다.
 저는 regular-sse로 작성하였습니다. 그리고 Dependencies에서 [Web]과 [Integration]을 선택하겠습니다. 
@@ -26,14 +26,33 @@ WebSocket과 비슷한 면이 있지만, 서로 장단점이 있음으로 어느
 Spring Integration은 스프링 프레임워크의 기능에 Enterprise Integration Pattern을 지원하는 확장 기능을 제공합니다. 스프링기반 어플리케이션 내에 가벼운 메시징 기반 서비스를 제공하고, 선언적 어뎁터를 사용해 외부 시스템과의 통합을 쉽게 해줍니다. 이러한 어뎁터들은 리모팅, 메시징, 스케쥴링과 같이 스프링이 제공하는 기능들을 추상화합니다.
 
 그리고 Generate Project를 누르면 우리가 작성한 요건대로 프로젝트가 압축파일로 다운로드됩니다.
-![](https://github.com/jehee3417/TS_StudyForum/blob/master/img/sse/sse2.PNG)
-![](https://github.com/jehee3417/TS_StudyForum/blob/master/img/sse/sse3.PNG)
+![그림2](https://github.com/jehee3417/TS_StudyForum/blob/master/img/sse/sse2.PNG)
+![그림3](https://github.com/jehee3417/TS_StudyForum/blob/master/img/sse/sse3.PNG)
 압축파일을 푼 후, pom.xml파일을 IntelliJ로 실행하면 개발 환경이 갖춰집니다.
 
-![](https://github.com/jehee3417/TS_StudyForum/blob/master/img/sse/sse4.PNG)
+![그림4](https://github.com/jehee3417/TS_StudyForum/blob/master/img/sse/sse4.PNG)
 InteliJ에서 src/main/java/com.example/ 경로 밑에 있는 클래스 파일에서 코딩을 시작하겠습니다.
 
-먼저 
 
+![그림5](https://github.com/jehee3417/TS_StudyForum/blob/master/img/sse/sse5.PNG)
+먼저 [그림5]와 같이 작성을 해줍니다. @GetMapping 어노테이션에 값이 서버의 주소값으로 적용되고, SseEmitter는 서버의 Sse통신의 지속시간을 의미합니다.
+
+그다음 추가로 필요한 jar파일이 있기에 pom.xml파일에 [그림6]과 같이 dependency를 적용하여줍니다.
+
+![그림6](https://github.com/jehee3417/TS_StudyForum/blob/master/img/sse/sse6.PNG)
+
+이제 나머지 코딩을 할 차례입니다.
+
+![그림7](https://github.com/jehee3417/TS_StudyForum/blob/master/img/sse/sse7.PNG)
+
+inbounFlow메소드의 값은 실제 디렉토리의 경로가 되어야하며, ${HOME}은 개인의 경로를 넣어주시면 되겠습니다.
+
+그다음 컴파일후 실행(IntelliJ기준 shift+F10)을 하여 서버를 기동합니다.
+
+![그림8](https://github.com/jehee3417/TS_StudyForum/blob/master/img/sse/sse8.PNG)
+
+![그림9](https://github.com/jehee3417/TS_StudyForum/blob/master/img/sse/sse9.PNG)
+
+그림8과 같이 리눅스 환경에서 서버와 통신하게 되면, 그림9에서 보이는 것 처럼 해당 디렉토리의 파일 생성 내용 등을 서버에서 모니터링해줍니다. 
 
 
