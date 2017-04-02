@@ -55,3 +55,21 @@ inbounFlow메소드의 값은 실제 디렉토리의 경로가 되어야하며, 
 
 그림8과 같이 리눅스 환경에서 서버와 통신하게 되면, 그림9에서 보이는 것 처럼 해당 디렉토리의 파일 생성 내용 등을 서버에서 모니터링해줍니다. 
 
+지금 작성한 것과 같은 방식이 전통적인 sse방식이며, 이번에는 다른 방식을 해보도록 하겠습니다.
+다시 [https://start.spring.io/](https://start.spring.io/)에서 다음과 같이 설정을 바꿔줍시다.
+
+![그림10](https://github.com/jehee3417/TS_StudyForum/blob/master/img/sse/sse10.PNG)
+Spring Boot의 버전을 2.0.0(SNAPSHOT)으로 바꿔주고, 이번에는 Dependencies에서 [Reactive Web]과 [Integration]를 가져가겠습니다.
+Artifact는 네이밍이기에 설정에 영향을 미치진 않습니다. 저는 reactive-sse라고 짓겠습니다.
+
+이후 똑같은 방법으로 압축을 풀고 intelliJ로 pom.xml파일을 열어서 환경설정을 한 다음, 이번에도 아까 적용하였던 dependency를 적용하여줍니다.
+
+그리고  src/main/java/com.example/ 경로 밑에 있는 클래스 파일에 아래와 같이 코딩을 하였습니다.
+
+
+![그림11](https://github.com/jehee3417/TS_StudyForum/blob/master/img/sse/sse11.PNG)
+
+똑같이 컴파일하여 실행시켜서 서버를 구동한 후, 아까 했던 방법과 같이 리눅스 환경에서 접속을 해보겠습니다.
+
+![그림12](https://github.com/jehee3417/TS_StudyForum/blob/master/img/sse/sse12.PNG)
+처음 했던 일반적인 방법과 같은 기능을 하는 것을 볼 수 있습니다.
