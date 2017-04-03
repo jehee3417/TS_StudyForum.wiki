@@ -19,6 +19,7 @@ WebSocket과 비슷하지만, 서로 장단점이 있음으로 어느 쪽이 더
 
 
 ![그림1](https://github.com/jehee3417/TS_StudyForum/blob/master/img/sse/sse1.PNG)
+_[그림1]_
 
 먼저 일반적인 방식으로 SSE를 작성해보겠습니다. Artifact는 네이밍이므로 원하는 이름을 넣어주시면 됩니다.
 저는 regular-sse로 작성하였습니다. 그리고 Dependencies에서 [Web]과 [Integration]을 선택하겠습니다. 
@@ -62,7 +63,12 @@ inbounFlow메소드의 값은 실제 디렉토리의 경로가 되어야하며, 
 Spring Boot의 버전을 2.0.0(SNAPSHOT)으로 바꿔주고, 이번에는 Dependencies에서 [Reactive Web]과 [Integration]를 가져가겠습니다.
 Artifact는 네이밍이기에 설정에 영향을 미치진 않습니다. 저는 reactive-sse라고 짓겠습니다.
 
-이후 똑같은 방법으로 압축을 풀고 intelliJ로 pom.xml파일을 열어서 환경설정을 한 다음, 이번에도 아까 적용하였던 dependency를 적용하여줍니다.
+이후 똑같은 방법으로 압축을 풀고 intelliJ로 pom.xml파일을 열어서 프로젝트 생성을 한 다음, 이번에도 pom.xml에 아까 적용하였던 
+    <dependency>
+        <groupId>org.springframework.integration</groupId>
+        <artifactId>spring-integration-file</artifactId>
+    </dependency>
+위 dependency를 적용하여줍니다.
 
 그리고  src/main/java/com.example/ 경로 밑에 있는 클래스 파일에 아래와 같이 코딩을 하였습니다.
 
