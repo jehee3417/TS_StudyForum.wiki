@@ -78,9 +78,10 @@ Artifact는 네이밍이기에 설정에 영향을 미치진 않습니다. 저�
 똑같이 컴파일하여 실행시켜서 서버를 구동한 후, 아까 했던 방법과 같이 리눅스 환경에서 접속을 해보겠습니다.
 
 ![그림12](https://github.com/jehee3417/TS_StudyForum/blob/master/img/sse/sse12.PNG)
-처음 했던 일반적인 방법과 같은 기능을 하는 것을 볼 수 있습니다.
+처음 했던 일반적인 방법과 같이 해당 디렉토리의 파일 모니터링 기능을 하는 것을 볼 수 있습니다.
 
 본 예제에 사용된 클래스 파일들은 Code탭의 src/sse 경로 밑에 공유해두었습니다.
-본문의 출처인 [https://spring.io/blog/2017/03/08/spring-tips-server-sent-events-sse](https://spring.io/blog/2017/03/08/spring-tips-server-sent-events-sse)에 영상을 보시면 조금 더 자세한 내용을 아실 수 있습니다.
+
+본문의 출처인 [https://spring.io/blog/2017/03/08/spring-tips-server-sent-events-sse](https://spring.io/blog/2017/03/08/spring-tips-server-sent-events-sse)에 영상에서 더 자세한 설명을 제공하여 줍니다.
 
 감사합니다.
