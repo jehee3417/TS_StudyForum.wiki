@@ -19,7 +19,7 @@ WebSocket과 비슷하지만, 서로 장단점이 있음으로 어느 쪽이 더
 
 
 ![그림1](https://github.com/jehee3417/TS_StudyForum/blob/master/img/sse/sse1.PNG)
-_[그림1]_
+      _[그림1]_
 
 먼저 일반적인 방식으로 SSE를 작성해보겠습니다. Artifact는 네이밍이므로 원하는 이름을 넣어주시면 됩니다.
 저는 regular-sse로 작성하였습니다. 그리고 Dependencies에서 [Web]과 [Integration]을 선택하겠습니다. 
