@@ -31,6 +31,7 @@ Spring Integration은 스프링 프레임워크의 기능에 Enterprise Integrat
 _[그림2]_
 ![그림3](https://github.com/jehee3417/TS_StudyForum/blob/master/img/sse/sse3.PNG)
 _[그림3]_
+
 압축파일을 푼 후, pom.xml파일을 IntelliJ로 실행하면 개발 환경이 갖춰집니다.
 
 ![그림4](https://github.com/jehee3417/TS_StudyForum/blob/master/img/sse/sse4.PNG)
