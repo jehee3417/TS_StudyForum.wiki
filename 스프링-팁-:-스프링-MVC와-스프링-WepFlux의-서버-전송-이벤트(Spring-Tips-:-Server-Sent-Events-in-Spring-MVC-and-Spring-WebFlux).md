@@ -36,6 +36,7 @@ _[그림3]_
 
 ![그림4](https://github.com/jehee3417/TS_StudyForum/blob/master/img/sse/sse4.PNG)
 _[그림4]_
+
 InteliJ에서 src/main/java/com.example/ 경로 밑에 있는 클래스 파일에서 코딩을 시작하겠습니다.
 
 
@@ -59,6 +60,7 @@ inbounFlow메소드의 값은 실제 디렉토리의 경로가 되어야하며, 
 그다음 컴파일후 실행(IntelliJ기준 shift+F10)을 하여 서버를 기동합니다.
 
 ![그림8](https://github.com/jehee3417/TS_StudyForum/blob/master/img/sse/sse8.PNG)
+
 _[그림8]_
 
 ![그림9](https://github.com/jehee3417/TS_StudyForum/blob/master/img/sse/sse9.PNG)
@@ -92,6 +94,7 @@ _[그림11]_
 
 ![그림12](https://github.com/jehee3417/TS_StudyForum/blob/master/img/sse/sse12.PNG)
 _[그림12]_
+
 처음 했던 일반적인 방법과 같이 해당 디렉토리의 파일 모니터링 기능을 하는 것을 볼 수 있습니다.
 
 본 예제에 사용된 클래스 파일들은 Code탭의 src/sse 경로 밑에 공유해두었습니다.
