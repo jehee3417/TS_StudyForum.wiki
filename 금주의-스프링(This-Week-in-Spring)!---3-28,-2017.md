@@ -11,3 +11,5 @@
  * 스프링 부트의 기본적인 이해를 넘어섰나요? 다음 단계로 가야한다고요? Hybris의 Nicolas Fränkel이 4월13일 목요일에 스프링 부트의 이면을 알려주겠다고 합니다!
 
  * Spring Boot를 이용한 전략적 디자인의 Michael Plod와의 매주 수요일 웹 세미나 등록은 아직 늦지 않았습니다!
+----
+[https://spring.io/blog/2017/03/28/this-week-in-spring-march-28th-2017](https://spring.io/blog/2017/03/28/this-week-in-spring-march-28th-2017)
