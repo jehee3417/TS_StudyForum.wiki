@@ -148,3 +148,194 @@ RouterFunction을 반환하면 route()를 연결하고 중첩하여 강력하고
 ## 4. Testing
 기능적 웹 프레임 워크에 대한 새로운 테스트 방법은 Spring 5에서도 소개되었습니다. WebTestClient는 spring-webflux 통합테스트 지원의 기초로 사용됩니다.
 
+WebTestClient에서 제공되는 bindToRouterFunction()의 도움으로 우리는 실제 서버의 구동없이 함수들을 테스트 할 수 있습니다.
+
+    WebTestClient client = WebTestClient
+      .bindToRouterFunction(routingFunction())
+      .build();
+    client.get().uri("/").exchange().expectStatus().isOk();
+
+만약 우리가 서버를 실행할 준비가 되었다면, bindToServer()을 사용하여 소켓을 통해 테스트 할 수 있습니다.
+
+    WebTestClient client = WebTestClient
+      .bindToServer()
+      .baseUrl("http://localhost:8080") 
+      .build();
+    client.get().uri("/").exchange().expectStatus().isOk();
+
+## 5. 일반적인 웹 요청 패턴(Conventional Web Request Patterns)
+이제 우리는 프레임 워크의 주요 구성 요소에 대한 기본적인 이해를 통해 기존 웹 요청 패턴에 어떻게 적용되는지 살펴 보겠습니다.
+
+### 5.1. 간단한 GET API
+다음은 “hello world”를 리턴하는 간단한 HTTP GET API입니다.
+
+    RouterFunction router = route(GET("/test"), 
+      request -> ok().body(fromObject("hello world")));
+     
+    @Test
+    public void givenRouter_whenGetTest_thenGotHelloWorld() throws Exception {
+        client.get().uri("/test").exchange()
+          .expectStatus().isOk()
+          .expectBody(String.class).value().isEqualTo("hello world");
+    }
+
+### 5.2. POST a Form
+로그인 포스팅 양식:
+
+    RouterFunction router = route(POST("/login"), request -> 
+    request.body(toFormData()).map(MultiValueMap::toSingleValueMap)
+      .map(formData -> {
+          if ("baeldung".equals(formData.get("user")) 
+             "you_know_what_to_do".equals(formData.get("token"))) {
+    
+              return ok()
+                .body(Mono.just("welcome back!"), String.class)
+                .block();
+          }
+    
+          return badRequest().build().block();
+      }));
+    
+    @Test
+    public void givenLoginForm_whenPostValidToken_thenSuccess() throws Exception {
+      MultiValueMap<String, String> formData = new LinkedMultiValueMap<>(2);
+      formData.add("user", "baeldung");
+      formData.add("token", "you_know_what_to_do");
+    
+      client.post().uri("/login")
+        .contentType(MediaType.APPLICATION_FORM_URLENCODED)
+        .exchange(BodyInserters.fromFormData(formData))
+        .expectStatus().isOk()
+        .expectBody(String.class)
+        .value().isEqualTo("welcome back!");
+
+multupart 데이터가 있는 양식:
+
+    RouterFunction router = route(POST("/upload"), request -> 
+    request.body(toDataBuffers()).collectList()
+      .map(dataBuffers -> {
+    
+          AtomicLong atomicLong = new AtomicLong(0);
+          dataBuffers.forEach(d -> 
+            atomicLong.addAndGet(d.asByteBuffer().array().length));
+    
+          return ok().body(fromObject(atomicLong.toString())).block();
+    
+      }));
+    
+    @Test
+    public void givenUploadForm_whenRequestWithMultipartData_thenSuccess()
+    throws Exception {
+    
+      Resource resource = new ClassPathResource("/baeldung-weekly.png");
+      client.post().uri("/upload").contentType(MediaType.MULTIPART_FORM_DATA)
+        .exchange(fromResource(resource))
+        .expectStatus().isOk()
+        .expectBody(String.class)
+        .value().isEqualTo(String.valueOf(resource.contentLength()));
+    }
+
+하나 주의해야 할 것은 지금은 multipart처리가 차단된다는 것 입니다. 현재 차단되지 않는 multipart처리의 구현을 스프링 팀에서 조사중이며, [여기서](https://jira.spring.io/browse/SPR-14546) 이 문제의 진행 상황을 알아 볼 수 있습니다.
+
+### 5.3. RESTful API
+RESTful API에서 Resource들을 조작 할 수 있습니다.
+
+    List<Actor> actors = new CopyOnWriteArrayList<>(
+            Arrays.asList(BRAD_PITT, TOM_HANKS));
+           
+          RouterFunction router = nest(path("/actor"),
+            route(GET("/"), request -> 
+              ok().body(Flux.fromIterable(actors), Actor.class))
+           
+            .andRoute(POST("/"), request -> 
+              request.bodyToMono(Actor.class).doOnNext(actors::add)
+           
+            .then(ok().build())));
+           
+          @Test
+          public void givenActors_whenAddActor_thenAdded() throws Exception {
+              client.get().uri("/actor")
+                .exchange()
+                .expectStatus().isOk()
+                .expectBody(Actor.class).list().hasSize(2);
+           
+              client.post().uri("/actor")
+                .exchange(fromObject(new Actor("Clint", "Eastwood")))
+                .expectStatus().isOk();
+           
+              client.get().uri("/actor")
+                .exchange()
+                .expectStatus().isOk()
+                .expectBody(Actor.class).list().hasSize(3);
+          }
+
+앞서 언급했듯이, RouterFunctions과 RouterFunction은 연결 및 중첩 경로 기능에 대한 옵션을 제공합니다.
+
+이 예제에서는 두 개의 라우터 함수를 중첩하여 "/actor"경로 아래에서 GET과 POST 요청을 개별적으로 처리합니다.
+
+### 5.4. 정적 리소스 제공(Serve Static Resources)
+
+또한 RouterFunctions는 정적 파일들을 제공하기위한 바로 가기를 지원합니다.
+
+    RouterFunction router = resources(
+      "/files/**", new ClassPathResource("files/"));
+     
+    @Test
+    public void givenResources_whenAccess_thenGotContentHello() throws Exception {
+        this.client.get().uri("/files/hello.txt")
+          .exchange()
+          .expectStatus().isOk()
+          .expectBody(String.class).value().isEqualTo("hello");
+    }
+
+### 5.5. 필터(Filters)
+RouterFunction은 handler functions를 필터링 할 수 있습니다.
+
+    router.filter((request, next) -> {
+        System.out.println("handling: " + request.path());
+        return next.handle(request);
+    });
+
+
+그러나 위의 필터는 라우터가 라우팅한 모든 handler functions에만 적용됩니다. URL이 명시적으로 처리되지 않으면 해당 URL에 대한 요청은 필터를 통과하지 않습니다. 이 경우 URL 재작성 기능을 추가하기를 원한다고 가정하면, 위의 라우터의 필터는 도움이 되지 않습니다.
+
+현재, 필터에서 URL을 다시 작성하려면 라우터의 필터 대신 WebFilter에서 해야합니다.
+
+    WebHandler webHandler = toHttpHandler(routingFunction());
+    HttpHandler httpHandler = WebHttpHandlerBuilder.webHandler(webHandler)
+      .prependFilter(((serverWebExchange, webFilterChain) -> {
+     
+          ServerHttpRequest request = serverWebExchange.getRequest();
+          if (request.getURI().getPath().equals("/")) {
+     
+              return webFilterChain.filter(
+                serverWebExchange.mutate().request(builder -> 
+                    builder
+                      .method(request.getMethod())
+                      .contextPath(request.getContextPath())
+                      .path("/test"))
+                      .build());
+     
+          } else {
+              return webFilterChain.filter(serverWebExchange);
+          }
+      }));
+     
+    @Test
+    public void givenIndexFilter_whenRequestRoot_thenRewrittenToTest()
+      throws Exception {
+        this.client.get().uri("/").exchange()
+          .expectStatus().isOk()
+          .expectBody(String.class).value().isEqualTo("hello world");
+    }
+
+## 6. 요약
+이 글에서, 일반적인 상황에서 프레임워크가 어떻게 동작하는지와 간단하고 상세한 에제를 통해 스프링5의 새로운 기능성 웹 프레임워크를 소개했습니다. 
+
+**스프링 5.0.0.M5에서 @RequestMapping과 RouterFunction를 하나의 어플리케이션에서 같이 사용하지 마십시오.**
+
+Reactor에 대한 기반을 다지기 때문에 반응형 프레임워크는 데이터베이스에 반응형 엑세스를 할 때 빛을 발할 것입니다. 하지만 불행히도 MongoDB같은 몇몆 NoSQL데이터베이스를 제외한 대부분의 데이터베이스는 아직 이러한 반응형 액세스를 제공하지 않습니다.
+
+언제나 그렇듯이 전체 소스 코드는 [Github](https://github.com/eugenp/tutorials/tree/master/spring-5)에서 찾을 수 있습니다.
+
+[출처: http://www.baeldung.com/spring-5-functional-web](http://www.baeldung.com/spring-5-functional-web)
