@@ -77,7 +77,7 @@ RouterFunction을 반환하면 route()를 연결하고 중첩하여 강력하고
 
 위 예제에서의 경로("/")는 RequestPredicate입니다. 경로 일치와 더불어 HTTP 메소드, 내용 유형 일치 등 RequestPredicates에서 사용할 수있는 여러 가지 공통적으로 사용되는 술어가 있습니다.
 
-### 3.4. Running on a Server
+### 3.4. 서버에서 실행하기
 서버에서 이 함수들을 실행할 때, 우리는 요청을 처리하기 위해 HttpHandler에 RouterFunction을 래핑 할 수 있습니다. HttpHandler는 Spring 5.0 M1에서 소개된 반응적인 추상화입니다. 이 추상화를 통해 Reactor Netty와 Servlet 3.1 버전 이상과 같은 반응성 런타임에서 코드를 실행할 수 있습니다.
 
 다음 코드를 사용하여 임베디드 Tomcat에서 함수를 실행할 수 있습니다.
