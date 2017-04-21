@@ -69,7 +69,7 @@ RouterFunction은 @RequestMapping 어노테이션을 대체할 수 있습니다.
 
 RouterFunction을 반환하면 route()를 연결하고 중첩하여 강력하고 복잡한 라우팅 체계를 구축 할 수 있습니다.
 
-### 3.3. 빠른 예시
+### 3.3. 간단한 예시
 다음은 루트 경로 "/"에 대한 요청을 처리하고 상태 200의 응답을 반환하는 간단한 예제입니다.
     RouterFunction<ServerResponse> routingFunction() {
         return route(path("/"), req -> ok().build());
