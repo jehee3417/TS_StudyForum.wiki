@@ -186,3 +186,27 @@ JSR 303 Validation은 매우 광범위하게 유효성 검사를 지원합니다
     }
 
 ## 사용자 지정 에러 응답(Custom error response)
+이제 우리는 모든 종류의 에러를 감지할 수 있습니다. 하지만 다른 사람에게 무엇이 잘못되었거나 간단한 상태 코드인지 알려주는 것이 좋을 것입니다. 한 줄의 메시지만으로는 충분하지 않을 수도 있고 우리의 형식에서는 JSON 형식으로 반환 할 수도 있습니다. 이를 위해 컨트롤러에 에러 처리를 추가 할 수 있습니다.
+
+    @ExceptionHandler
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ErrorResponse handleException(MethodArgumentNotValidException exception) {
+ 
+        String errorMsg = exception.getBindingResult().getFieldErrors().stream()
+                .map(DefaultMessageSourceResolvable::getDefaultMessage)
+                .findFirst()
+                .orElse(exception.getMessage());
+ 
+        return ErrorResponse.builder().message(errorMsg).build();
+    }
+
+
+위 예제에서 JSR303 유효성 검사에서 던져진 예외를 "catch"하고, 모든 필드 오류를 추출하고, 첫 번째 오류를 추출하고 나중에 JSON으로 직렬화하여 응답으로 반환 할 자체 응답 객체를 빌드 할 수 있습니다.
+
+## 정리
+스프링 컨트롤러에 유효성 검사를 추가하는 것은 쉽습니다. 이 작업에서 자체 프레임 워크를 만들 필요가 없이 모든 것이 내장되어 있고, 사용할 준비가 되어 있으며, 중요한 것은 프로젝트의 필요에 맞게 확장하고 사용자 정의하기가 쉽기 때문입니다.
+
+
+위의 예제 코드는 GitHub 저장소 [(https://github.com/lmonkiewicz/spring-rest-validation)](https://github.com/lmonkiewicz/spring-rest-validation)에서 찾을 수 있습니다.
+
+[출처: https://lmonkiewicz.com/programming/get-noticed-2017/spring-boot-rest-request-validation/](https://lmonkiewicz.com/programming/get-noticed-2017/spring-boot-rest-request-validation/)
