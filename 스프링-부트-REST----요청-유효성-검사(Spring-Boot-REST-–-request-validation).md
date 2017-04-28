@@ -1,6 +1,6 @@
 ![](https://lmonkiewicz.com/wp-content/uploads/2017/04/3425223559_b8c6be27d6-e1492176363192.jpg)
 
-REST 엔드포인트를 작성하는 것은 꽤나 유명해졌습니다. 마이크로서비스, APi, 프론트 자바스크립트 앱을 위한 간단한 백엔드 어플케이션 등 이러한 모든 것들은 흔히 통신에 REST를 사용합니다. 그러나 종종 이러한 요청에 오류가 있을 수 도 있습니다. 잘못된 형식, 필수 매개 변수 누락, 속성 누락 등 이러한 문제를 어떻게 처리할까요? 같이 봅시다!
+이제는 REST 엔드포인트를 만드는게 유명해졌습니다. 마이크로서비스, APi, 프론트 자바스크립트 앱을 위한 간단한 백엔드 어플케이션 등 이러한 모든 것들은 흔히 통신에 REST를 사용합니다. 그러나 종종 이러한 요청에 오류가 있을 수 도 있습니다. 잘못된 형식, 필수 매개 변수 누락, 속성 누락 등 이러한 문제를 어떻게 처리할까요? 같이 봅시다!
 
 위에 예기했던 에러들은 대부분 간단합니다. 하지만, 그래도 역시 비지니스 로직에서 문제를 야기할 수 있고, 그것들로부터 우리의 서비스를 보호해야합니다. 가장 좋은 해결책은 빠른 속도로 실패하는 것입니다. 가능한 한 빨리 요청을 확인하고, 요청 형식에 모든 사항을 확인하고, 잘못된 경우에는 요청과 함께 비즈니스 로직을 시작하기 전에 오류를 반환하십시오. 우리는 들어오는 모든 요청이 유효한지 확인해야합니다. 이러한 접근법은 우리에게 두가지를 제공합니다. 첫째로 우리는 어쨌든간에 성공할 수 없는 요청으로 서비스를 방해하지 않습니다. 두 번째로는 비즈니스 로직에서 유효성 검사를 줄일 수 있으며, 모든 데이터가 정확하다고 가정 할 수 있습니다. 필요한 모든 것은 거기에 있을 것입니다. 이렇게하면 코드가 훨씬 단순해집니다.
 
@@ -84,6 +84,105 @@ JSR 303 Validation은 매우 광범위하게 유효성 검사를 지원합니다
         int max() default Integer.MAX_VALUE;
     }
 
-우리는 이제 InRange어노테이션을 필드에 넣기만 하면 됩니다. 간단하고 가독성있습니다.
+우리는 이제 InRange 어노테이션을 필드에 넣기만 하면 됩니다. 간단하고 보기도 좋습니다.
 
 ## 복잡한 조건부 유효성 검사(Complex, conditional validation)
+때때로 필드검증에 의한 간단한 필드로는 충분하지 않은 경우가 있습니다. 때로는 다른 필드 값에 따라 필드 값을 확인해야합니다. 이것 또한 가능합니다.
+
+주소를 확인하려고한다고 가정 해 봅시다. 이름을 비워 둘 수 없으며, 회사 주소인 경우 회사 세금이 제공되어야한다고 가정 해보겠습니다.
+
+어노테이션은 아래처럼 간단합니다.
+
+	@Target({ElementType.TYPE, ElementType.METHOD, ElementType.FIELD, ElementType.PARAMETER})
+	@Retention(RetentionPolicy.RUNTIME)
+	@Documented
+	@Constraint(validatedBy = { IsCorrectAddressValidator.class })
+	public @interface IsCorrectAddress {
+	    String message() default "Address is incorrect";
+	 
+	    Class<?>[] groups() default {};
+	 
+	    Class<? extends Payload>[] payload() default {};
+	}
+
+
+그러나 우리의 검증기는 내부에 더 많은 로직을 가지고 있기 때문에 조금 더 복잡합니다.
+
+	public class IsCorrectAddressValidator implements ConstraintValidator<IsCorrectAddress, Address> {
+	    @Override
+	    public void initialize(IsCorrectAddress constraintAnnotation) {
+	 
+	    }
+	 
+	    @Override
+	    public boolean isValid(Address value, ConstraintValidatorContext context) {
+	        if (value == null) return true;
+	 
+	        if (value.getName() == null || value.getName().isEmpty()) {
+	            context.disableDefaultConstraintViolation();
+	            context.buildConstraintViolationWithTemplate("Name is required")
+	                    .addPropertyNode("name").addConstraintViolation();
+	            return false;
+	        }
+	 
+	        if (value.isCompany()){
+	            if (value.getTaxId() == null || value.getTaxId().isEmpty()) {
+	                context.disableDefaultConstraintViolation();
+	                context.buildConstraintViolationWithTemplate("TaxId is required for company address")
+	                    .addPropertyNode("taxId").addConstraintViolation();
+	                return false;
+	            }
+	        }
+	        return true;
+	    }
+	}
+
+
+위 대부분의 복잡성은 각 오류에 대한 사용자 정의 오류 메시지의 정의에서 비롯됩니다. 복잡한 다중 필드 유효성 검사에 하나의 오류 메시지 만 사용하는 것은 좋지 않습니다. 유효성 검사기에 사용자 지정 오류 메시지를 추가하려면 먼저 disableDefaultConstraintViolation() 메서드를 사용하여 기본 오류 메시지를 사용하지 않도록 설정해야합니다. 그런 다음 메시지를 추가하고 오류가 발생한 필드를 설명 할 수도 있습니다.
+
+## 다른 목적을 위한 유효성 검사(Different validation for different endpoint)
+검증의 또 다른 경우는 동일한 컨텍스트에서 동일한 개체를 사용할 수 있다는 것입니다. 예를 들어 생성과 업데이트 등에서 업데이트를 위해서는 객체의 null이 아닌 ID가 필요합니다. id를 만들려면 null이어야합니다. JSR303 어노테이션의 groups 매개 변수를 사용하여 이 작업을 수행 할 수 있습니다. 아이디어는 메서드가 없는 인터페이스로 소수의 그룹을 정의한다는 것입니다. 그런 다음 각 어노테이션에 대해 이 어노테이션이 활성화되어야하는 그룹을 설정합니다.
+
+다음의 간단한 예제를 보십시오.
+
+	public class User {
+	 
+	    @NotNull(groups = Existing.class)
+	    @Null(groups = New.class)
+	    private Long id;
+	 
+	    @NotNull(
+	        message = "First name is required",
+	        groups = {Existing.class, New.class}
+	    )
+	    private String firstName;
+	 
+	    @NotNull(groups = {Existing.class, New.class})
+	    private String lastName;
+	 
+	    @NotNull(groups = {Existing.class, New.class})
+	    @InRange(
+	        min=18,
+	        message = "User must be at least 18 years old",
+	        groups = {Existing.class, New.class}
+	    )
+	    private Integer age;
+	 
+	 
+	 
+	 
+	    public interface Existing {
+	    }
+	 
+	    public interface New {
+	    }
+	}
+
+이제 우리는 스프링을 사용할 그룹을 지정해야합니다. Valid 어노테티션 대신 유효성검사 어노테이션으로 이를 수행합니다.
+
+    @PostMapping
+    public ResponseEntity<?> createUser(@Validated(User.New.class) @RequestBody User user) {
+        // ...
+    }
+
+## 사용자 지정 에러 응답(Custom error response)
