@@ -47,3 +47,43 @@ JSON을 나태내는 복잡한 객체가 있는 요청의 경우, 요청 유효�
 
 JSR 303 Validation은 매우 광범위하게 유효성 검사를 지원합니다. 문자열의 길이, 숫자의 최대값과 최소값, 정규식 등을 체크할 수 있습니다. 그러나 때때로, 우리는 특별한 종류의 검증이 필요합니다. 그때는 우리의 검증기와 어노테이션을 만들어야합니다.
 
+유효성 검사기의 경우 ConstraintValidator 인터페이스를 구현해야하며 주석에서 매개 변수를 읽는 데 사용되는 initialize 메서드와 유효성 검사를 수행하는 isValid 메서드를 정의합니다. 보시다시피, 아래의 유효성 검사는 지정된 정수 값이 지정된 범위에 있는지 확인합니다.
+
+    public class InRangeValidator implements ConstraintValidator<InRange, Integer> {
+     
+        private int min;
+        private int max;
+     
+        @Override
+        public void initialize(InRange constraintAnnotation) {
+            this.min = constraintAnnotation.min();
+            this.max = constraintAnnotation.max();
+        }
+     
+        @Override
+        public boolean isValid(Integer value, ConstraintValidatorContext context) {
+            return value == null || (value >= min && value <= max);
+        }
+    }
+
+어노테이션도 정말 간단합니다. Constraint annotation을 사용하여 Validator 클래스를 지정하고 사용 가능한 매개 변수, 기본값 및 기본 오류 메시지를 정의합니다.
+
+    @Target({ElementType.METHOD, ElementType.FIELD, ElementType.PARAMETER})
+    @Retention(RetentionPolicy.RUNTIME)
+    @Documented
+    @Constraint(validatedBy = { InRangeValidator.class })
+    public @interface InRange {
+        String message() default "Value is out of range";
+     
+        Class<?>[] groups() default {};
+     
+        Class<? extends Payload>[] payload() default {};
+     
+        int min() default Integer.MIN_VALUE;
+     
+        int max() default Integer.MAX_VALUE;
+    }
+
+우리는 이제 InRange어노테이션을 필드에 넣기만 하면 됩니다. 간단하고 가독성있습니다.
+
+## 복잡한 조건부 유효성 검사(Complex, conditional validation)
