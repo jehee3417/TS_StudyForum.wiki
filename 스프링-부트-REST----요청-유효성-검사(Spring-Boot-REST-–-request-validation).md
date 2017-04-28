@@ -38,7 +38,7 @@ JSON을 나태내는 복잡한 객체가 있는 요청의 경우, 요청 유효�
 
 그리고 컨트롤러 끝점에 Valid annotation을 추가합니다.
 
-@PostMapping
+    @PostMapping
     public ResponseEntity<?> createMessage(@Valid @RequestBody Message message) {
         // ...
     }
